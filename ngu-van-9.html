@@ -1014,9 +1014,48 @@
       .top-header, .sec-footer, .solution-toggle { display: none; }
       .section-panel { display: block !important; page-break-after: always; }
     }
+  
+    /* === 3D Book Page-Flip Animation & Audio Controls === */
+    .main-content { perspective: 1400px; }
+    .section-panel.active {
+      transform-origin: left center;
+      animation: bookFlipIn 0.58s cubic-bezier(0.22, 0.72, 0.24, 1) both;
+      backface-visibility: hidden;
+    }
+    @keyframes bookFlipIn {
+      0% { opacity: 0.15; transform: rotateY(-22deg) scale(0.985); filter: brightness(0.86); }
+      55% { opacity: 0.96; transform: rotateY(3deg) scale(1); filter: brightness(1.03); }
+      100% { opacity: 1; transform: rotateY(0deg) scale(1); filter: brightness(1); }
+    }
+    .page-flip-shadow {
+      position: fixed; inset: 0; pointer-events: none; z-index: 80; opacity: 0;
+      background: linear-gradient(90deg, rgba(0,0,0,0.28) 0%, rgba(255,245,214,0.12) 48%, rgba(0,0,0,0) 75%);
+    }
+    .page-flip-shadow.run { animation: sweepShadow 0.52s ease-out forwards; }
+    @keyframes sweepShadow {
+      0% { opacity: 0.85; transform: translateX(-35%); }
+      100% { opacity: 0; transform: translateX(65%); }
+    }
+    .media-bar {
+      display: flex; align-items: center; gap: 6px; margin-top: 8px; flex-wrap: wrap;
+    }
+    .media-btn {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 5px 11px; border-radius: 999px;
+      border: 1px solid rgba(244, 197, 66, 0.45);
+      background: rgba(244, 197, 66, 0.12);
+      color: #fde68a; font-family: inherit; font-size: 0.72rem; font-weight: 800;
+      cursor: pointer; transition: background 0.16s ease, transform 0.12s ease;
+    }
+    .media-btn:hover { background: rgba(244, 197, 66, 0.24); transform: translateY(-1px); }
+    .media-btn.active { background: var(--gold); color: var(--text-dark); border-color: var(--gold); }
+    @media print { .media-bar, .page-flip-shadow { display: none !important; } }
+
   </style>
 </head>
 <body>
+  <div class="page-flip-shadow" id="pageFlipShadow"></div>
+
   <div class="board-shell">
     <!-- Sticky Header + Pill Nav -->
     <header class="top-header">
@@ -1031,6 +1070,11 @@
         <div class="avatar-ring" aria-label="Xuân Hoà Website">XH</div>
       </div>
 
+      
+      <div class="media-bar">
+        <button class="media-btn" id="ttsBtn" type="button" title="Đọc nội dung trang hiện tại bằng giọng tiếng Việt ấm áp"><span>🔊</span><span id="ttsLabel">Đọc bài</span></button>
+        <button class="media-btn active" id="sfxBtn" type="button" title="Bật/tắt âm thanh lật trang sách"><span>📖</span><span id="sfxLabel">Âm lật trang: Bật</span></button>
+      </div>
       <div class="progress-wrap">
         <div class="progress-track">
           <div class="progress-fill" id="progressFill"></div>
@@ -1857,6 +1901,154 @@
     renderGenreCards();
     renderMatrix();
     updateProgress();
+  
+    // === Giọng đọc Tiếng Việt ấm + Âm thanh lật sách Web Audio API ===
+    (function () {
+      let sfxEnabled = true;
+      let isSpeaking = false;
+      let audioCtx = null;
+
+      try {
+        const saved = localStorage.getItem("xh_sfx_enabled");
+        if (saved === "0") sfxEnabled = false;
+      } catch (_) {}
+
+      const ttsBtn = document.getElementById("ttsBtn");
+      const ttsLabel = document.getElementById("ttsLabel");
+      const sfxBtn = document.getElementById("sfxBtn");
+      const sfxLabel = document.getElementById("sfxLabel");
+      const flipShadow = document.getElementById("pageFlipShadow");
+
+      function updateSfxUI() {
+        if (!sfxBtn || !sfxLabel) return;
+        sfxBtn.classList.toggle("active", sfxEnabled);
+        sfxLabel.textContent = sfxEnabled ? "Âm lật trang: Bật" : "Âm lật trang: Tắt";
+      }
+
+      function playPageFlipSound() {
+        if (!sfxEnabled) return;
+        try {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return;
+          if (!audioCtx) audioCtx = new AC();
+          if (audioCtx.state === "suspended") audioCtx.resume();
+
+          const dur = 0.24;
+          const sr = audioCtx.sampleRate;
+          const buf = audioCtx.createBuffer(1, Math.floor(sr * dur), sr);
+          const data = buf.getChannelData(0);
+          for (let i = 0; i < data.length; i++) {
+            const t = i / data.length;
+            const env = Math.sin(Math.PI * t) * (1 - 0.35 * t);
+            data[i] = (Math.random() * 2 - 1) * env * 0.42;
+          }
+          const src = audioCtx.createBufferSource();
+          src.buffer = buf;
+
+          const filter = audioCtx.createBiquadFilter();
+          filter.type = "bandpass";
+          filter.frequency.setValueAtTime(1100, audioCtx.currentTime);
+          filter.frequency.exponentialRampToValueAtTime(2400, audioCtx.currentTime + dur * 0.7);
+          filter.Q.value = 1.4;
+
+          const gain = audioCtx.createGain();
+          gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+          gain.gain.linearRampToValueAtTime(0.28, audioCtx.currentTime + 0.05);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+
+          src.connect(filter);
+          filter.connect(gain);
+          gain.connect(audioCtx.destination);
+          src.start();
+        } catch (_) {}
+      }
+
+      function triggerFlipEffect() {
+        playPageFlipSound();
+        if (flipShadow) {
+          flipShadow.classList.remove("run");
+          void flipShadow.offsetWidth;
+          flipShadow.classList.add("run");
+        }
+      }
+
+      function stopReading() {
+        try { if ("speechSynthesis" in window) window.speechSynthesis.cancel(); } catch (_) {}
+        isSpeaking = false;
+        if (ttsBtn) ttsBtn.classList.remove("active");
+        if (ttsLabel) ttsLabel.textContent = "Đọc bài";
+      }
+
+      function pickVietnameseVoice() {
+        try {
+          const voices = window.speechSynthesis.getVoices() || [];
+          const vi = voices.filter(v => (v.lang || "").toLowerCase().includes("vi"));
+          return vi.find(v => /natural|hoaimy|namminh|google|linh|lan/i.test(v.name)) || vi[0] || null;
+        } catch (_) {
+          return null;
+        }
+      }
+
+      function readCurrentPanel() {
+        if (!("speechSynthesis" in window)) {
+          if (typeof showToast === "function") showToast("Trình duyệt này chưa hỗ trợ giọng đọc.");
+          return;
+        }
+        if (isSpeaking) {
+          stopReading();
+          return;
+        }
+        const active = document.querySelector(".section-panel.active");
+        if (!active) return;
+        const clone = active.cloneNode(true);
+        clone.querySelectorAll("button, input, .sec-footer, .calc-inputs").forEach(el => el.remove());
+        const text = (clone.innerText || "").replace(/\s+/g, " ").trim().slice(0, 1800);
+        if (!text) return;
+
+        stopReading();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = "vi-VN";
+        const voice = pickVietnameseVoice();
+        if (voice) utter.voice = voice;
+        // Giọng trầm ấm, nhịp đọc khoan thai truyền cảm
+        utter.rate = 0.92;
+        utter.pitch = 0.96;
+
+        utter.onstart = () => {
+          isSpeaking = true;
+          if (ttsBtn) ttsBtn.classList.add("active");
+          if (ttsLabel) ttsLabel.textContent = "Dừng đọc";
+        };
+        utter.onend = stopReading;
+        utter.onerror = stopReading;
+        window.speechSynthesis.speak(utter);
+      }
+
+      if (ttsBtn) ttsBtn.addEventListener("click", readCurrentPanel);
+      if (sfxBtn) {
+        sfxBtn.addEventListener("click", () => {
+          sfxEnabled = !sfxEnabled;
+          try { localStorage.setItem("xh_sfx_enabled", sfxEnabled ? "1" : "0"); } catch (_) {}
+          updateSfxUI();
+          if (sfxEnabled) playPageFlipSound();
+        });
+      }
+
+      // Gắn hiệu ứng lật sách & âm thanh khi bấm chuyển tab/trang
+      document.addEventListener("click", e => {
+        const trigger = e.target.closest(".nav-pill, .overview-card, [data-jump], #goHomeBtn, .sub-tab");
+        if (trigger) {
+          stopReading();
+          triggerFlipEffect();
+        }
+      });
+
+      if ("speechSynthesis" in window && typeof window.speechSynthesis.onvoiceschanged !== "undefined") {
+        window.speechSynthesis.onvoiceschanged = () => pickVietnameseVoice();
+      }
+      updateSfxUI();
+    })();
+
   </script>
 </body>
 </html>

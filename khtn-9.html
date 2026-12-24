@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KHTN 9 · Định Luật Ôm & Điện Năng — Xuân Hoà Website</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-center: #114738;
+      --bg-mid: #0c3328;
+      --bg-edge: #071e18;
+      --frame-gold: #b88635;
+      --card-bg: rgba(8, 30, 24, 0.84);
+      --card-bg-hover: rgba(16, 52, 42, 0.94);
+      --card-border: rgba(255, 255, 255, 0.13);
+      --text-main: #f5f7f5;
+      --text-muted: #c2d6ce;
+      --text-dark: #0a241c;
+      --gold: #f4c542;
+      --coral: #ee6a5e;
+      --blue: #7dd3fc;
+      --green: #86efac;
+      --yellow: #fde047;
+      --pink: #f9a8d4;
+      --peach: #fdba74;
+      --radius: 16px;
+      --radius-sm: 11px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+      color: var(--text-main);
+      background: radial-gradient(ellipse at 50% 15%, var(--bg-center) 0%, var(--bg-mid) 45%, var(--bg-edge) 100%), #071e18;
+      min-height: 100vh;
+      line-height: 1.55;
+      padding: 12px;
+    }
+    .board-shell {
+      max-width: 760px;
+      margin: 0 auto;
+      min-height: calc(100vh - 24px);
+      background: radial-gradient(circle at 50% 8%, rgba(25, 98, 76, 0.48), transparent 60%), linear-gradient(180deg, rgba(12, 50, 39, 0.96), rgba(7, 30, 24, 0.98));
+      border: 4px solid var(--frame-gold);
+      border-radius: 22px;
+      box-shadow: 0 0 0 1px rgba(255, 224, 150, 0.25) inset, 0 24px 60px rgba(0, 0, 0, 0.55);
+      overflow: clip;
+      display: flex;
+      flex-direction: column;
+    }
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(8, 36, 28, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 12px 16px 10px;
+    }
+    .brand-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .brand-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .grade-badge {
+      flex-shrink: 0; background: var(--gold); color: var(--text-dark);
+      font-weight: 900; font-size: 0.76rem; padding: 6px 12px;
+      border-radius: 999px; border: none; cursor: pointer;
+    }
+    .brand-title { font-size: 0.94rem; font-weight: 800; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .brand-sub { font-size: 0.72rem; color: var(--text-muted); }
+    .avatar-ring {
+      flex-shrink: 0; width: 44px; height: 44px; border-radius: 50%;
+      border: 2.5px solid var(--gold);
+      background: linear-gradient(135deg, #fde68a, #f59e0b);
+      display: grid; place-items: center; color: var(--text-dark); font-weight: 900; font-size: 0.82rem;
+    }
+    .progress-wrap { margin-top: 8px; display: flex; align-items: center; gap: 8px; }
+    .progress-track { flex: 1; height: 5px; background: rgba(255,255,255,0.12); border-radius: 999px; overflow: hidden; }
+    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--green), var(--gold)); border-radius: 999px; transition: width 0.35s ease; }
+    .progress-label { font-size: 0.7rem; font-weight: 700; color: var(--gold); white-space: nowrap; }
+    .pill-nav { display: flex; gap: 7px; overflow-x: auto; padding: 10px 0 2px; scrollbar-width: none; }
+    .pill-nav::-webkit-scrollbar { display: none; }
+    .nav-pill {
+      flex: 0 0 auto; padding: 7px 14px; border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.18); background: rgba(255,255,255,0.06);
+      color: var(--text-main); font-family: inherit; font-size: 0.76rem; font-weight: 800; cursor: pointer;
+    }
+    .nav-pill.active { color: var(--text-dark); border-color: transparent; background: var(--pill-color, var(--gold)); }
+    .main-content { flex: 1; padding: 20px 16px 28px; }
+    .section-panel { display: none; animation: fadeSlide 0.25s ease; }
+    .section-panel.active { display: block; }
+    @keyframes fadeSlide { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    .hero { text-align: center; padding: 14px 4px 8px; }
+    .coral-pill { display: inline-block; background: var(--coral); color: #fff; font-weight: 800; font-size: 0.74rem; padding: 6px 15px; border-radius: 999px; margin-bottom: 12px; text-transform: uppercase; letter-spacing: 0.04em; }
+    .hero h1 { font-size: clamp(2rem, 8vw, 3rem); font-weight: 900; color: var(--gold); line-height: 1.1; margin-bottom: 8px; }
+    .hero-sub { font-size: 0.94rem; color: var(--text-muted); margin-bottom: 20px; }
+    .overview-list { display: flex; flex-direction: column; gap: 10px; text-align: left; }
+    .overview-card {
+      background: var(--card-bg); border: 1px solid var(--card-border); border-left: 4px solid var(--accent, var(--gold));
+      border-radius: var(--radius); padding: 13px 15px; cursor: pointer;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; transition: transform 0.16s ease, background 0.18s ease;
+    }
+    .overview-card:hover { background: var(--card-bg-hover); transform: translateX(4px); }
+    .overview-card h3 { font-size: 0.9rem; font-weight: 800; color: var(--accent, var(--gold)); margin-bottom: 2px; }
+    .overview-card p { font-size: 0.86rem; color: var(--text-main); }
+    .sec-head { text-align: center; margin-bottom: 16px; }
+    .sec-badge { display: inline-block; padding: 5px 14px; border-radius: 999px; font-weight: 800; font-size: 0.72rem; text-transform: uppercase; margin-bottom: 7px; color: var(--text-dark); background: var(--accent, var(--gold)); }
+    .sec-head h2 { font-size: clamp(1.4rem, 5vw, 1.95rem); font-weight: 900; color: #fff; margin-bottom: 4px; }
+    .sec-head p { font-size: 0.88rem; color: var(--text-muted); }
+    .card-stack { display: flex; flex-direction: column; gap: 10px; }
+    .num-card {
+      display: flex; align-items: flex-start; gap: 12px;
+      background: var(--card-bg); border: 1px solid var(--card-border); border-left: 4px solid var(--accent, var(--blue));
+      border-radius: var(--radius-sm); padding: 13px 14px;
+    }
+    .num-circle {
+      flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%;
+      background: var(--accent, var(--blue)); color: var(--text-dark);
+      font-weight: 900; font-size: 0.84rem; display: grid; place-items: center;
+    }
+    .num-card-body { flex: 1; font-size: 0.92rem; color: #fff; }
+    .num-card-body strong { color: var(--gold); }
+    .num-card-body small { display: block; margin-top: 4px; font-size: 0.82rem; color: var(--text-muted); }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .tag-chip { padding: 4px 10px; border-radius: 999px; font-size: 0.73rem; font-weight: 800; color: var(--text-dark); }
+    .c-blue { background: var(--blue); } .c-green { background: var(--green); }
+    .c-yellow { background: var(--yellow); } .c-gold { background: var(--gold); }
+    .c-pink { background: var(--pink); } .c-peach { background: var(--peach); }
+    .c-coral { background: var(--coral); color: #fff; }
+    .table-wrap { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: var(--radius); padding: 12px; overflow-x: auto; margin-top: 12px; }
+    table.cmp { width: 100%; border-collapse: collapse; min-width: 440px; font-size: 0.84rem; }
+    table.cmp th { color: var(--gold); text-align: left; padding: 8px; border-bottom: 1px solid rgba(255,255,255,0.16); font-weight: 800; }
+    table.cmp td { padding: 8px; border-bottom: 1px solid rgba(255,255,255,0.08); color: var(--text-main); vertical-align: top; }
+    .flow-wrap { display: flex; flex-direction: column; gap: 8px; }
+    .flow-box { background: var(--card-bg); border: 1px solid var(--card-border); border-left: 4px solid var(--accent, var(--green)); border-radius: var(--radius); padding: 13px 15px; }
+    .flow-box-header { display: flex; align-items: center; justify-content: space-between; cursor: pointer; gap: 8px; }
+    .flow-badge { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 0.7rem; font-weight: 900; text-transform: uppercase; background: var(--accent, var(--green)); color: var(--text-dark); margin-bottom: 5px; }
+    .flow-box h4 { font-size: 0.96rem; font-weight: 800; color: #fff; }
+    .flow-detail { margin-top: 7px; font-size: 0.88rem; color: var(--text-muted); display: none; }
+    .flow-box.open .flow-detail { display: block; }
+    .calc-card { background: rgba(16,56,44,0.72); border: 1.5px solid rgba(134,239,172,0.45); border-radius: var(--radius); padding: 14px; margin-top: 14px; }
+    .calc-card h4 { font-size: 0.92rem; font-weight: 800; color: var(--green); margin-bottom: 10px; }
+    .calc-inputs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; margin-bottom: 10px; }
+    .field label { display: block; font-size: 0.74rem; font-weight: 700; color: var(--text-muted); margin-bottom: 3px; }
+    .field input { width: 100%; padding: 8px 10px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.25); background: rgba(0,0,0,0.35); color: #fff; font-family: inherit; font-size: 0.92rem; font-weight: 700; text-align: center; }
+    .calc-output { background: rgba(0,0,0,0.28); border-radius: var(--radius-sm); padding: 10px 12px; font-size: 0.86rem; color: #fff; line-height: 1.6; }
+    .quiz-box { background: rgba(125,211,252,0.08); border: 1px solid rgba(125,211,252,0.3); border-radius: var(--radius); padding: 14px; margin-top: 14px; }
+    .quiz-box h4 { color: var(--blue); font-size: 0.94rem; font-weight: 800; margin-bottom: 10px; }
+    .quiz-q { margin-bottom: 12px; }
+    .quiz-q p { font-size: 0.9rem; font-weight: 700; margin-bottom: 7px; }
+    .quiz-opts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; }
+    @media (max-width: 480px) { .quiz-opts { grid-template-columns: 1fr; } }
+    .quiz-opt { padding: 8px 10px; border-radius: 9px; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.06); color: #fff; font-family: inherit; font-size: 0.82rem; font-weight: 700; cursor: pointer; text-align: left; }
+    .quiz-opt.correct { background: var(--green); color: var(--text-dark); border-color: var(--green); }
+    .quiz-opt.wrong { background: var(--coral); color: #fff; border-color: var(--coral); }
+    .quiz-msg { font-size: 0.8rem; color: var(--gold); margin-top: 5px; font-weight: 600; }
+    .sec-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-top: 22px; padding-top: 15px; border-top: 1px solid rgba(255,255,255,0.12); }
+    .btn-action { padding: 9px 15px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.22); background: rgba(255,255,255,0.08); color: #fff; font-family: inherit; font-size: 0.8rem; font-weight: 800; cursor: pointer; text-decoration: none; }
+    .btn-done.done { background: var(--green); color: var(--text-dark); border-color: var(--green); }
+    .btn-next { background: var(--gold); color: var(--text-dark); border-color: var(--gold); }
+    .cta-section { padding: 18px 16px 24px; border-top: 1px solid rgba(184,134,53,0.35); background: rgba(6,24,19,0.65); text-align: center; }
+    .cta-card { background: #f8fafc; color: #0f172a; border-radius: var(--radius); padding: 14px 16px; display: flex; align-items: center; gap: 12px; text-align: left; margin: 10px auto 12px; max-width: 520px; }
+    .cta-avatar { width: 46px; height: 46px; border-radius: 50%; background: linear-gradient(135deg,#0f4032,#1e6b54); border: 2.5px solid var(--gold); color: var(--gold); display: grid; place-items: center; font-weight: 900; font-size: 0.88rem; flex-shrink: 0; }
+    .cta-card h4 { font-size: 0.92rem; font-weight: 800; margin-bottom: 2px; }
+    .cta-card p { font-size: 0.76rem; color: #475569; }
+    .edu-logo { display: inline-flex; align-items: center; gap: 10px; color: #fff; font-weight: 900; font-size: 1rem; margin-top: 8px; }
+    .edu-logo small { display: block; font-size: 0.66rem; color: var(--text-muted); font-weight: 600; letter-spacing: 0.08em; text-align: left; }
+    /* AI Widget */
+    .ai-fab { position: fixed; right: 16px; bottom: 16px; z-index: 90; display: inline-flex; align-items: center; gap: 7px; padding: 10px 16px; border-radius: 999px; border: 2px solid var(--gold); background: linear-gradient(135deg,#0f4737,#082920); color: var(--gold); font-family: inherit; font-size: 0.82rem; font-weight: 800; cursor: pointer; box-shadow: 0 10px 26px rgba(0,0,0,0.5); }
+    .ai-drawer { position: fixed; right: 16px; bottom: 72px; width: min(380px, calc(100vw - 24px)); height: min(500px, calc(100vh - 104px)); z-index: 95; background: #0a2920; border: 2px solid var(--frame-gold); border-radius: 20px; box-shadow: 0 22px 56px rgba(0,0,0,0.65); display: none; flex-direction: column; overflow: hidden; }
+    .ai-drawer.open { display: flex; }
+    .ai-head { padding: 11px 14px; background: rgba(6,26,20,0.96); border-bottom: 1px solid rgba(255,255,255,0.12); display: flex; align-items: center; justify-content: space-between; }
+    .ai-head-left { display: flex; align-items: center; gap: 9px; }
+    .ai-dot { width: 32px; height: 32px; border-radius: 50%; background: var(--gold); color: var(--text-dark); display: grid; place-items: center; font-weight: 900; font-size: 0.76rem; }
+    .ai-head h4 { font-size: 0.86rem; font-weight: 800; color: #fff; }
+    .ai-head small { font-size: 0.68rem; color: var(--green); }
+    .ai-icon-btn { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.16); color: #fff; border-radius: 8px; padding: 4px 8px; font-size: 0.72rem; font-weight: 700; cursor: pointer; }
+    .ai-messages { flex: 1; overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+    .ai-msg { max-width: 88%; padding: 9px 12px; border-radius: 13px; font-size: 0.83rem; line-height: 1.5; white-space: pre-wrap; }
+    .ai-msg.bot { align-self: flex-start; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12); color: var(--text-main); }
+    .ai-msg.user { align-self: flex-end; background: var(--gold); color: var(--text-dark); font-weight: 600; }
+    .ai-suggest { display: flex; gap: 6px; overflow-x: auto; padding: 7px 12px; border-top: 1px solid rgba(255,255,255,0.08); scrollbar-width: none; }
+    .ai-suggest::-webkit-scrollbar { display: none; }
+    .ai-chip { flex: 0 0 auto; padding: 5px 10px; border-radius: 999px; border: 1px solid rgba(125,211,252,0.45); background: rgba(125,211,252,0.12); color: var(--blue); font-family: inherit; font-size: 0.72rem; font-weight: 700; cursor: pointer; }
+    .ai-input-row { display: flex; gap: 7px; padding: 10px 12px; background: rgba(6,26,20,0.96); border-top: 1px solid rgba(255,255,255,0.12); }
+    .ai-input-row input { flex: 1; padding: 8px 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.22); background: rgba(255,255,255,0.08); color: #fff; font-family: inherit; font-size: 0.83rem; outline: none; }
+    .ai-send { padding: 8px 14px; border-radius: 999px; border: none; background: var(--gold); color: var(--text-dark); font-family: inherit; font-size: 0.8rem; font-weight: 800; cursor: pointer; }
+    .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(80px); background: #102a22; color: var(--gold); border: 1px solid var(--gold); padding: 8px 16px; border-radius: 999px; font-size: 0.8rem; font-weight: 700; opacity: 0; pointer-events: none; transition: all 0.25s ease; z-index: 100; }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    @media print { body { background: #fff; padding: 0; } .board-shell { border: none; box-shadow: none; } .top-header, .sec-footer, .ai-fab, .ai-drawer { display: none !important; } .section-panel { display: block !important; page-break-after: always; } }
+  
+    /* === 3D Book Page-Flip Animation & Audio Controls === */
+    .main-content { perspective: 1400px; }
+    .section-panel.active {
+      transform-origin: left center;
+      animation: bookFlipIn 0.58s cubic-bezier(0.22, 0.72, 0.24, 1) both;
+      backface-visibility: hidden;
+    }
+    @keyframes bookFlipIn {
+      0% { opacity: 0.15; transform: rotateY(-22deg) scale(0.985); filter: brightness(0.86); }
+      55% { opacity: 0.96; transform: rotateY(3deg) scale(1); filter: brightness(1.03); }
+      100% { opacity: 1; transform: rotateY(0deg) scale(1); filter: brightness(1); }
+    }
+    .page-flip-shadow {
+      position: fixed; inset: 0; pointer-events: none; z-index: 80; opacity: 0;
+      background: linear-gradient(90deg, rgba(0,0,0,0.28) 0%, rgba(255,245,214,0.12) 48%, rgba(0,0,0,0) 75%);
+    }
+    .page-flip-shadow.run { animation: sweepShadow 0.52s ease-out forwards; }
+    @keyframes sweepShadow {
+      0% { opacity: 0.85; transform: translateX(-35%); }
+      100% { opacity: 0; transform: translateX(65%); }
+    }
+    .media-bar {
+      display: flex; align-items: center; gap: 6px; margin-top: 8px; flex-wrap: wrap;
+    }
+    .media-btn {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 5px 11px; border-radius: 999px;
+      border: 1px solid rgba(244, 197, 66, 0.45);
+      background: rgba(244, 197, 66, 0.12);
+      color: #fde68a; font-family: inherit; font-size: 0.72rem; font-weight: 800;
+      cursor: pointer; transition: background 0.16s ease, transform 0.12s ease;
+    }
+    .media-btn:hover { background: rgba(244, 197, 66, 0.24); transform: translateY(-1px); }
+    .media-btn.active { background: var(--gold); color: var(--text-dark); border-color: var(--gold); }
+    @media print { .media-bar, .page-flip-shadow { display: none !important; } }
+
+  </style>
+</head>
+<body>
+  <div class="page-flip-shadow" id="pageFlipShadow"></div>
+
+  <div class="board-shell">
+    <header class="top-header">
+      <div class="brand-row">
+        <div class="brand-left">
+          <button class="grade-badge" id="goHomeBtn" type="button">KHTN 9</button>
+          <div>
+            <div class="brand-title">XUÂN HOÀ WEBSITE</div>
+            <div class="brand-sub">Hưng Thuận · Lớp 9.15 · Trường THCS Tân Bình · Khoa học tự nhiên 9</div>
+          </div>
+        </div>
+        <div class="avatar-ring">XH</div>
+      </div>
+      
+      <div class="media-bar">
+        <button class="media-btn" id="ttsBtn" type="button" title="Đọc nội dung trang hiện tại bằng giọng tiếng Việt ấm áp"><span>🔊</span><span id="ttsLabel">Đọc bài</span></button>
+        <button class="media-btn active" id="sfxBtn" type="button" title="Bật/tắt âm thanh lật trang sách"><span>📖</span><span id="sfxLabel">Âm lật trang: Bật</span></button>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+        <div class="progress-label" id="progressLabel">0% đã ôn</div>
+      </div>
+      <nav class="pill-nav" id="pillNav"></nav>
+    </header>
+    <main class="main-content" id="mainContent"></main>
+    <footer class="cta-section">
+      <div class="coral-pill" style="background:var(--gold);color:var(--text-dark);margin-bottom:6px;">Xuân Hoà Website</div>
+      <div class="cta-card">
+        <div class="cta-avatar">XH</div>
+        <div>
+          <h4>Xuân Hoà Website · Hưng Thuận (9.15 - THCS Tân Bình)</h4>
+          <p>Kho bài giảng tương tác Toán · Tiếng Anh · Ngữ văn · KHTN · Hoá học · Lịch sử &amp; Địa lý · Địa lý</p>
+        </div>
+      </div>
+      <div class="edu-logo">
+        <svg width="34" height="34" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <rect width="36" height="36" rx="10" fill="#145341" stroke="#f4c542" stroke-width="2"/>
+          <path d="M8 12L16 24M16 12L8 24M20 12V24M20 18H27M27 12V24" stroke="#f4c542" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div>XUÂN HOÀ WEBSITE<small>KHƠI NGUỒN TRI THỨC</small></div>
+      </div>
+    </footer>
+  </div>
+
+  <button class="ai-fab" id="aiFab" type="button"><span>🤖</span><span>Hỏi AI · Xuân Hoà</span></button>
+  <section class="ai-drawer" id="aiDrawer" aria-label="Trợ lý học tập AI Xuân Hoà">
+    <div class="ai-head">
+      <div class="ai-head-left">
+        <div class="ai-dot">AI</div>
+        <div><h4>Trợ Lý Học Tập · Xuân Hoà AI</h4><small>● Sẵn sàng hỗ trợ bài học</small></div>
+      </div>
+      <div style="display:flex;gap:5px;">
+        <button class="ai-icon-btn" id="aiClearBtn" type="button">Xóa</button>
+        <button class="ai-icon-btn" id="aiCloseBtn" type="button">✕</button>
+      </div>
+    </div>
+    <div class="ai-messages" id="aiMessages"></div>
+    <div class="ai-suggest" id="aiSuggest"></div>
+    <form class="ai-input-row" id="aiForm">
+      <input type="text" id="aiInput" placeholder="Nhập câu hỏi về bài học..." autocomplete="off" />
+      <button class="ai-send" type="submit">Gửi</button>
+    </form>
+  </section>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script>
+    const LESSON = {"file": "khtn-9.html", "id": "khtn9", "badge": "KHTN 9", "subject_short": "Khoa học tự nhiên 9", "page_title": "KHTN 9 · Định Luật Ôm & Điện Năng", "heroPill": "Trọng tâm KHTN THCS", "heroTitle": "KHTN 9", "heroSub": "Định luật Ôm · Đoạn mạch nối tiếp & song song · Máy tính I, P trực tiếp", "calcId": "ohm", "aiWelcome": "Chào bạn! Mình là **Trợ lý AI KHTN · Xuân Hoà**. Hỏi mình về định luật Ôm, mạch nối tiếp, mạch song song hay công suất điện nhé!", "aiChips": ["Định luật Ôm", "Mạch nối tiếp & song song", "Công thức công suất điện", "An toàn khi thí nghiệm"], "aiFallback": "Bạn thử hỏi về: **định luật Ôm, nối tiếp, song song, công suất, an toàn thí nghiệm** nhé!", "aiRules": [{"keys": ["ôm", "ohm", "công thức"], "reply": "**Định luật Ôm:** **I = U / R**\nTrong đó: I (Ampe - A), U (Vôn - V), R (Ôm - Ω).\nSuy ra: U = I · R và R = U / I."}, {"keys": ["nối tiếp", "song song"], "reply": "• **Nối tiếp:** I = I₁ = I₂ ; U = U₁ + U₂ ; R_tđ = R₁ + R₂\n• **Song song:** I = I₁ + I₂ ; U = U₁ = U₂ ; 1/R_tđ = 1/R₁ + 1/R₂"}, {"keys": ["công suất"], "reply": "**Công suất điện:** **P = U · I = I² · R = U² / R** (đơn vị: W). Điện năng tiêu thụ: **A = P · t** (J hoặc kWh)."}, {"keys": ["an toàn", "thí nghiệm"], "reply": "Luôn ngắt công tắc trước khi lắp/tháo mạch điện; đặt đúng thang đo vôn kế (song song) và ampe kế (nối tiếp)."}], "tabs": [{"id": "overview", "label": "TỔNG QUAN", "color": "var(--gold)"}, {"id": "chatnl", "label": "CÔNG THỨC", "color": "var(--yellow)", "badge": "PHẦN 1", "title": "ĐỊNH LUẬT ÔM & CÔNG SUẤT ĐIỆN", "subtitle": "Tích hợp máy tính thử giá trị trực tiếp", "html": "<div class=\"card-stack\">\n                  <div class=\"num-card\" style=\"--accent:var(--yellow);\"><div class=\"num-circle\">1</div><div class=\"num-card-body\"><strong>I = U / R</strong><small>Cường độ dòng điện (A) = Hiệu điện thế (V) / Điện trở (Ω)</small></div></div>\n                  <div class=\"num-card\" style=\"--accent:var(--blue);\"><div class=\"num-circle\">2</div><div class=\"num-card-body\"><strong>P = U · I = I²R = U²/R</strong><small>Công suất điện (W) · Điện năng A = P · t (J)</small></div></div>\n                </div>\n                <div class=\"calc-card\"><h4>Máy tính nhanh Định luật Ôm &amp; Công suất</h4>\n                  <div class=\"calc-inputs\">\n                    <div class=\"field\"><label for=\"c1\">Hiệu điện thế U (V)</label><input id=\"c1\" type=\"number\" step=\"any\" value=\"12\" /></div>\n                    <div class=\"field\"><label for=\"c2\">Điện trở R (Ω)</label><input id=\"c2\" type=\"number\" step=\"any\" value=\"6\" /></div>\n                  </div><div class=\"calc-output\" id=\"calcOut\"></div>\n                </div>"}, {"id": "mach", "label": "MẠCH ĐIỆN", "color": "var(--green)", "badge": "PHẦN 2", "title": "SO SÁNH NỐI TIẾP & SONG SONG", "subtitle": "Bảng đối chiếu 3 đại lượng cốt lõi", "html": "<div class=\"table-wrap\"><table class=\"cmp\">\n                  <thead><tr><th>Đại lượng</th><th>Nối tiếp</th><th>Song song</th></tr></thead>\n                  <tbody>\n                    <tr><td><strong>Cường độ I</strong></td><td>I = I₁ = I₂</td><td>I = I₁ + I₂</td></tr>\n                    <tr><td><strong>Hiệu điện thế U</strong></td><td>U = U₁ + U₂</td><td>U = U₁ = U₂</td></tr>\n                    <tr><td><strong>Điện trở tương đương</strong></td><td>R = R₁ + R₂</td><td>1/R = 1/R₁ + 1/R₂</td></tr>\n                  </tbody></table></div>"}, {"id": "tn", "label": "THÍ NGHIỆM", "color": "var(--pink)", "badge": "PHẦN 3", "title": "QUY TẮC ĐO & AN TOÀN", "subtitle": "Mắc dụng cụ đúng cách không cháy cầu chì", "html": "<div class=\"card-stack\">\n                  <div class=\"num-card\" style=\"--accent:var(--blue);\"><div class=\"num-circle\">1</div><div class=\"num-card-body\"><strong>Ampe kế:</strong> luôn mắc <strong>nối tiếp</strong> với vật cần đo, cực (+) về phía cực (+) nguồn.</div></div>\n                  <div class=\"num-card\" style=\"--accent:var(--green);\"><div class=\"num-circle\">2</div><div class=\"num-card-body\"><strong>Vôn kế:</strong> luôn mắc <strong>song song</strong> hai đầu đoạn mạch cần đo hiệu điện thế.</div></div>\n                  <div class=\"num-card\" style=\"--accent:var(--coral);\"><div class=\"num-circle\" style=\"color:#fff;\">!</div><div class=\"num-card-body\"><strong>Không bao giờ</strong> mắc trực tiếp ampe kế vào hai cực nguồn điện (gây chập mạch).</div></div>\n                </div>"}, {"id": "quiz", "label": "LUYỆN TẬP", "color": "var(--peach)", "badge": "THỰC HÀNH", "title": "MINI-QUIZ KHTN 9", "subtitle": "Kiểm tra nhanh công thức điện học", "html": "<div class=\"quiz-box\"><h4>Trắc nghiệm nhanh (2 câu)</h4>\n                  <div class=\"quiz-q\" data-answer=\"1\"><p>1. Đặt U = 24V vào R = 8Ω thì cường độ dòng điện là?</p><div class=\"quiz-opts\"><button class=\"quiz-opt\" data-idx=\"0\" type=\"button\">2 A</button><button class=\"quiz-opt\" data-idx=\"1\" type=\"button\">3 A</button><button class=\"quiz-opt\" data-idx=\"2\" type=\"button\">4 A</button><button class=\"quiz-opt\" data-idx=\"3\" type=\"button\">16 A</button></div><div class=\"quiz-msg\"></div></div>\n                  <div class=\"quiz-q\" data-answer=\"0\"><p>2. Hai điện trở 6Ω và 3Ω mắc song song có R_tđ bằng?</p><div class=\"quiz-opts\"><button class=\"quiz-opt\" data-idx=\"0\" type=\"button\">2 Ω</button><button class=\"quiz-opt\" data-idx=\"1\" type=\"button\">9 Ω</button><button class=\"quiz-opt\" data-idx=\"2\" type=\"button\">4,5 Ω</button><button class=\"quiz-opt\" data-idx=\"3\" type=\"button\">3 Ω</button></div><div class=\"quiz-msg\"></div></div>\n                </div>"}]};
+    const STORAGE_KEY = "xh_" + LESSON.id;
+    let state = { done: {}, history: [] };
+    try {
+      const s = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+      if (s.done) state.done = s.done;
+      if (Array.isArray(s.history)) state.history = s.history;
+    } catch (_) {}
+
+    function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {} }
+    function esc(str) { return String(str).replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m])); }
+    function fmtBot(str) { return esc(str).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>"); }
+    function showToast(msg) {
+      const el = document.getElementById("toast"); el.textContent = msg; el.classList.add("show");
+      clearTimeout(showToast._t); showToast._t = setTimeout(() => el.classList.remove("show"), 2000);
+    }
+
+    const nav = document.getElementById("pillNav");
+    const main = document.getElementById("mainContent");
+    const trackTabs = LESSON.tabs.filter(t => t.id !== "overview");
+
+    function renderApp() {
+      nav.innerHTML = LESSON.tabs.map((t, i) =>
+        `<button class="nav-pill ${i === 0 ? "active" : ""}" data-tab="${t.id}" style="--pill-color:${t.color};" type="button">${esc(t.label)}</button>`
+      ).join("");
+
+      const ovCards = trackTabs.map(t => `
+        <div class="overview-card" style="--accent:${t.color};" data-jump="${t.id}">
+          <div><h3>${esc(t.badge)} · ${esc(t.title)}</h3><p>${esc(t.subtitle)}</p></div>
+          <span style="color:var(--text-muted);font-weight:800;">→</span>
+        </div>`).join("");
+
+      let html = `
+        <section class="section-panel active" id="panel-overview">
+          <div class="hero">
+            <div class="coral-pill">${esc(LESSON.heroPill)}</div>
+            <h1>${esc(LESSON.heroTitle)}</h1>
+            <p class="hero-sub">${esc(LESSON.heroSub)}</p>
+            <div class="overview-list">${ovCards}</div>
+          </div>
+          <div class="sec-footer">
+            <a class="btn-action" href="index.html">← Kho bài giảng</a>
+            <button class="btn-action btn-next" data-jump="${trackTabs[0].id}" type="button">Bắt đầu học →</button>
+          </div>
+        </section>`;
+
+      trackTabs.forEach((t, idx) => {
+        const prevId = idx === 0 ? "overview" : trackTabs[idx - 1].id;
+        const nextBtn = idx === trackTabs.length - 1
+          ? `<button class="btn-action" id="printBtn" type="button">In / Lưu PDF</button>`
+          : `<button class="btn-action btn-next" data-jump="${trackTabs[idx + 1].id}" type="button">${esc(trackTabs[idx + 1].label)} →</button>`;
+        html += `
+          <section class="section-panel" id="panel-${t.id}" style="--accent:${t.color};">
+            <div class="sec-head">
+              <div class="sec-badge" style="background:${t.color};">${esc(t.badge)}</div>
+              <h2>${esc(t.title)}</h2>
+              <p>${esc(t.subtitle)}</p>
+            </div>
+            ${t.html}
+            <div class="sec-footer">
+              <button class="btn-action" data-jump="${prevId}" type="button">← Trước</button>
+              <button class="btn-action btn-done" data-done="${t.id}" type="button">Đánh dấu đã ôn</button>
+              ${nextBtn}
+            </div>
+          </section>`;
+      });
+
+      main.innerHTML = html;
+      updateProgress();
+      bindEvents();
+      initCalc();
+      renderAi();
+    }
+
+    function switchTab(id) {
+      document.querySelectorAll(".nav-pill").forEach(b => b.classList.toggle("active", b.dataset.tab === id));
+      document.querySelectorAll(".section-panel").forEach(p => p.classList.toggle("active", p.id === `panel-${id}`));
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function updateProgress() {
+      const count = trackTabs.filter(t => state.done[t.id]).length;
+      const pct = Math.round((count / trackTabs.length) * 100);
+      document.getElementById("progressFill").style.width = `${pct}%`;
+      document.getElementById("progressLabel").textContent = `${pct}% đã ôn (${count}/${trackTabs.length})`;
+      document.querySelectorAll(".btn-done").forEach(btn => {
+        const ok = !!state.done[btn.dataset.done];
+        btn.classList.toggle("done", ok);
+        btn.textContent = ok ? "✓ Đã ôn xong" : "Đánh dấu đã ôn";
+      });
+    }
+
+    function bindEvents() {
+      document.getElementById("goHomeBtn").addEventListener("click", () => switchTab("overview"));
+      document.querySelectorAll(".nav-pill").forEach(b => b.addEventListener("click", () => switchTab(b.dataset.tab)));
+      document.querySelectorAll("[data-jump]").forEach(el => el.addEventListener("click", () => switchTab(el.dataset.jump)));
+      document.querySelectorAll(".flow-box-header").forEach(h => h.addEventListener("click", () => h.parentElement.classList.toggle("open")));
+      document.querySelectorAll(".btn-done").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const k = btn.dataset.done; state.done[k] = !state.done[k]; saveState(); updateProgress();
+          showToast(state.done[k] ? "Đã đánh dấu hoàn thành!" : "Đã bỏ đánh dấu.");
+        });
+      });
+      const printBtn = document.getElementById("printBtn");
+      if (printBtn) printBtn.addEventListener("click", () => window.print());
+
+      document.querySelectorAll(".quiz-q").forEach(q => {
+        const ans = q.dataset.answer; const msg = q.querySelector(".quiz-msg");
+        q.querySelectorAll(".quiz-opt").forEach(opt => {
+          opt.addEventListener("click", () => {
+            q.querySelectorAll(".quiz-opt").forEach(o => o.classList.remove("correct", "wrong"));
+            if (opt.dataset.idx === ans) { opt.classList.add("correct"); msg.textContent = "Chính xác! Rất giỏi."; }
+            else { opt.classList.add("wrong"); msg.textContent = "Chưa đúng, xem lại lý thuyết nhé!"; }
+          });
+        });
+      });
+    }
+
+    function initCalc() {
+      const fn = () => {
+        const v1 = parseFloat(document.getElementById("c1").value);
+        const v2 = parseFloat(document.getElementById("c2").value);
+        const out = document.getElementById("calcOut");
+        if (Number.isNaN(v1) || Number.isNaN(v2) || v2 === 0) { out.textContent = "Nhập 2 số hợp lệ (số thứ 2 ≠ 0)."; return; }
+        if (LESSON.calcId === "ohm") {
+          const I = v1 / v2; const P = v1 * I;
+          out.innerHTML = `• Cường độ dòng điện <strong>I = U / R = ${I.toFixed(2)} A</strong><br>• Công suất điện <strong>P = U · I = ${P.toFixed(2)} W</strong>`;
+        } else if (LESSON.calcId === "mol") {
+          const n = v1 / v2; const V = n * 24.79;
+          out.innerHTML = `• Số mol <strong>n = m / M = ${n.toFixed(3)} mol</strong><br>• Thể tích khí (đkc 25°C, 1 bar) <strong>V = n × 24,79 ≈ ${V.toFixed(2)} lít</strong>`;
+        }
+      };
+      ["c1", "c2"].forEach(id => document.getElementById(id).addEventListener("input", fn));
+      fn();
+    }
+
+    function renderAi() {
+      const box = document.getElementById("aiMessages");
+      const list = state.history.length ? state.history : [{ role: "bot", text: LESSON.aiWelcome }];
+      box.innerHTML = list.map(m => `<div class="ai-msg ${m.role}">${m.role === "bot" ? fmtBot(m.text) : esc(m.text)}</div>`).join("");
+      box.scrollTop = box.scrollHeight;
+      document.getElementById("aiSuggest").innerHTML = LESSON.aiChips.map(c =>
+        `<button class="ai-chip" data-q="${esc(c)}" type="button">${esc(c)}</button>`
+      ).join("");
+      document.querySelectorAll(".ai-chip").forEach(ch => ch.addEventListener("click", () => askAi(ch.dataset.q)));
+    }
+
+    function askAi(q) {
+      const txt = q.trim(); if (!txt) return;
+      state.history.push({ role: "user", text: txt });
+      const low = txt.toLowerCase();
+      let ans = LESSON.aiFallback;
+      for (const rule of LESSON.aiRules) {
+        if (rule.keys.some(k => low.includes(k))) { ans = rule.reply; break; }
+      }
+      state.history.push({ role: "bot", text: ans });
+      saveState(); renderAi();
+    }
+
+    document.getElementById("aiFab").addEventListener("click", () => document.getElementById("aiDrawer").classList.toggle("open"));
+    document.getElementById("aiCloseBtn").addEventListener("click", () => document.getElementById("aiDrawer").classList.remove("open"));
+    document.getElementById("aiClearBtn").addEventListener("click", () => { state.history = []; saveState(); renderAi(); showToast("Đã làm mới chat AI."); });
+    document.getElementById("aiForm").addEventListener("submit", e => {
+      e.preventDefault(); const inp = document.getElementById("aiInput"); const v = inp.value; inp.value = ""; askAi(v);
+    });
+
+    renderApp();
+  
+    // === Giọng đọc Tiếng Việt ấm + Âm thanh lật sách Web Audio API ===
+    (function () {
+      let sfxEnabled = true;
+      let isSpeaking = false;
+      let audioCtx = null;
+
+      try {
+        const saved = localStorage.getItem("xh_sfx_enabled");
+        if (saved === "0") sfxEnabled = false;
+      } catch (_) {}
+
+      const ttsBtn = document.getElementById("ttsBtn");
+      const ttsLabel = document.getElementById("ttsLabel");
+      const sfxBtn = document.getElementById("sfxBtn");
+      const sfxLabel = document.getElementById("sfxLabel");
+      const flipShadow = document.getElementById("pageFlipShadow");
+
+      function updateSfxUI() {
+        if (!sfxBtn || !sfxLabel) return;
+        sfxBtn.classList.toggle("active", sfxEnabled);
+        sfxLabel.textContent = sfxEnabled ? "Âm lật trang: Bật" : "Âm lật trang: Tắt";
+      }
+
+      function playPageFlipSound() {
+        if (!sfxEnabled) return;
+        try {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return;
+          if (!audioCtx) audioCtx = new AC();
+          if (audioCtx.state === "suspended") audioCtx.resume();
+
+          const dur = 0.24;
+          const sr = audioCtx.sampleRate;
+          const buf = audioCtx.createBuffer(1, Math.floor(sr * dur), sr);
+          const data = buf.getChannelData(0);
+          for (let i = 0; i < data.length; i++) {
+            const t = i / data.length;
+            const env = Math.sin(Math.PI * t) * (1 - 0.35 * t);
+            data[i] = (Math.random() * 2 - 1) * env * 0.42;
+          }
+          const src = audioCtx.createBufferSource();
+          src.buffer = buf;
+
+          const filter = audioCtx.createBiquadFilter();
+          filter.type = "bandpass";
+          filter.frequency.setValueAtTime(1100, audioCtx.currentTime);
+          filter.frequency.exponentialRampToValueAtTime(2400, audioCtx.currentTime + dur * 0.7);
+          filter.Q.value = 1.4;
+
+          const gain = audioCtx.createGain();
+          gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+          gain.gain.linearRampToValueAtTime(0.28, audioCtx.currentTime + 0.05);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+
+          src.connect(filter);
+          filter.connect(gain);
+          gain.connect(audioCtx.destination);
+          src.start();
+        } catch (_) {}
+      }
+
+      function triggerFlipEffect() {
+        playPageFlipSound();
+        if (flipShadow) {
+          flipShadow.classList.remove("run");
+          void flipShadow.offsetWidth;
+          flipShadow.classList.add("run");
+        }
+      }
+
+      function stopReading() {
+        try { if ("speechSynthesis" in window) window.speechSynthesis.cancel(); } catch (_) {}
+        isSpeaking = false;
+        if (ttsBtn) ttsBtn.classList.remove("active");
+        if (ttsLabel) ttsLabel.textContent = "Đọc bài";
+      }
+
+      function pickVietnameseVoice() {
+        try {
+          const voices = window.speechSynthesis.getVoices() || [];
+          const vi = voices.filter(v => (v.lang || "").toLowerCase().includes("vi"));
+          return vi.find(v => /natural|hoaimy|namminh|google|linh|lan/i.test(v.name)) || vi[0] || null;
+        } catch (_) {
+          return null;
+        }
+      }
+
+      function readCurrentPanel() {
+        if (!("speechSynthesis" in window)) {
+          if (typeof showToast === "function") showToast("Trình duyệt này chưa hỗ trợ giọng đọc.");
+          return;
+        }
+        if (isSpeaking) {
+          stopReading();
+          return;
+        }
+        const active = document.querySelector(".section-panel.active");
+        if (!active) return;
+        const clone = active.cloneNode(true);
+        clone.querySelectorAll("button, input, .sec-footer, .calc-inputs").forEach(el => el.remove());
+        const text = (clone.innerText || "").replace(/\s+/g, " ").trim().slice(0, 1800);
+        if (!text) return;
+
+        stopReading();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = "vi-VN";
+        const voice = pickVietnameseVoice();
+        if (voice) utter.voice = voice;
+        // Giọng trầm ấm, nhịp đọc khoan thai truyền cảm
+        utter.rate = 0.92;
+        utter.pitch = 0.96;
+
+        utter.onstart = () => {
+          isSpeaking = true;
+          if (ttsBtn) ttsBtn.classList.add("active");
+          if (ttsLabel) ttsLabel.textContent = "Dừng đọc";
+        };
+        utter.onend = stopReading;
+        utter.onerror = stopReading;
+        window.speechSynthesis.speak(utter);
+      }
+
+      if (ttsBtn) ttsBtn.addEventListener("click", readCurrentPanel);
+      if (sfxBtn) {
+        sfxBtn.addEventListener("click", () => {
+          sfxEnabled = !sfxEnabled;
+          try { localStorage.setItem("xh_sfx_enabled", sfxEnabled ? "1" : "0"); } catch (_) {}
+          updateSfxUI();
+          if (sfxEnabled) playPageFlipSound();
+        });
+      }
+
+      // Gắn hiệu ứng lật sách & âm thanh khi bấm chuyển tab/trang
+      document.addEventListener("click", e => {
+        const trigger = e.target.closest(".nav-pill, .overview-card, [data-jump], #goHomeBtn, .sub-tab");
+        if (trigger) {
+          stopReading();
+          triggerFlipEffect();
+        }
+      });
+
+      if ("speechSynthesis" in window && typeof window.speechSynthesis.onvoiceschanged !== "undefined") {
+        window.speechSynthesis.onvoiceschanged = () => pickVietnameseVoice();
+      }
+      updateSfxUI();
+    })();
+
+  </script>
+</body>
+</html>
