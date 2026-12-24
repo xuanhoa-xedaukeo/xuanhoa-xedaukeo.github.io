@@ -1,0 +1,1862 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn Thi Cuối Học Kì I · Ngữ Văn 9 — Xuân Hoà Website</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-center: #114738;
+      --bg-mid: #0c3328;
+      --bg-edge: #071e18;
+      --frame-gold: #b88635;
+      --frame-gold-soft: rgba(184, 134, 53, 0.45);
+      --card-bg: rgba(8, 30, 24, 0.82);
+      --card-bg-hover: rgba(16, 52, 42, 0.92);
+      --card-border: rgba(255, 255, 255, 0.13);
+      --text-main: #f5f7f5;
+      --text-muted: #c2d6ce;
+      --text-dark: #0a241c;
+
+      /* Accent Colors */
+      --gold: #f4c542;
+      --coral: #ee6a5e;
+      --blue: #7dd3fc;
+      --green: #86efac;
+      --yellow: #fde047;
+      --pink: #f9a8d4;
+      --peach: #fdba74;
+
+      --radius: 16px;
+      --radius-sm: 11px;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+      color: var(--text-main);
+      background:
+        radial-gradient(ellipse at 50% 15%, var(--bg-center) 0%, var(--bg-mid) 45%, var(--bg-edge) 100%),
+        #071e18;
+      min-height: 100vh;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      padding: 12px;
+    }
+
+    /* Subtle chalkboard frame */
+    .board-shell {
+      max-width: 740px;
+      margin: 0 auto;
+      min-height: calc(100vh - 24px);
+      background:
+        radial-gradient(circle at 50% 8%, rgba(25, 98, 76, 0.48), transparent 60%),
+        linear-gradient(180deg, rgba(12, 50, 39, 0.96), rgba(7, 30, 24, 0.98));
+      border: 4px solid var(--frame-gold);
+      border-radius: 22px;
+      box-shadow: 0 0 0 1px rgba(255, 224, 150, 0.25) inset, 0 24px 60px rgba(0, 0, 0, 0.55);
+      overflow: clip;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Sticky Top Header */
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(8, 36, 28, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 12px 16px 10px;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .grade-badge {
+      flex-shrink: 0;
+      background: var(--gold);
+      color: var(--text-dark);
+      font-weight: 900;
+      font-size: 0.78rem;
+      letter-spacing: 0.04em;
+      padding: 6px 12px;
+      border-radius: 999px;
+      box-shadow: 0 2px 10px rgba(244, 197, 66, 0.3);
+      cursor: pointer;
+      border: none;
+    }
+
+    .brand-text {
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-size: 0.96rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      color: #ffffff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .avatar-ring {
+      flex-shrink: 0;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: 2.5px solid var(--gold);
+      background: linear-gradient(135deg, #fde68a, #f59e0b);
+      display: grid;
+      place-items: center;
+      color: var(--text-dark);
+      font-weight: 900;
+      font-size: 0.85rem;
+      box-shadow: 0 4px 12px rgba(244, 197, 66, 0.25);
+    }
+
+    /* Progress bar */
+    .progress-wrap {
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .progress-track {
+      flex: 1;
+      height: 5px;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--green), var(--gold));
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .progress-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--gold);
+      white-space: nowrap;
+    }
+
+    /* Sticky Pill Navigation */
+    .pill-nav {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding: 10px 0 2px;
+      scrollbar-width: none;
+    }
+
+    .pill-nav::-webkit-scrollbar {
+      display: none;
+    }
+
+    .nav-pill {
+      flex: 0 0 auto;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .nav-pill:hover {
+      background: rgba(255, 255, 255, 0.14);
+      transform: translateY(-1px);
+    }
+
+    .nav-pill.active {
+      color: var(--text-dark);
+      border-color: transparent;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+    }
+
+    .nav-pill[data-tab="overview"].active { background: var(--gold); }
+    .nav-pill[data-tab="dochieu"].active { background: var(--blue); }
+    .nav-pill[data-tab="nlxh"].active { background: var(--green); }
+    .nav-pill[data-tab="nltruyen"].active { background: var(--yellow); }
+    .nav-pill[data-tab="nltho"].active { background: var(--pink); }
+    .nav-pill[data-tab="vidu"].active { background: var(--peach); }
+
+    /* Main Content */
+    .main-content {
+      flex: 1;
+      padding: 20px 16px 28px;
+    }
+
+    .section-panel {
+      display: none;
+      animation: fadeSlide 0.28s ease;
+    }
+
+    .section-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Hero / Overview */
+    .hero {
+      text-align: center;
+      padding: 18px 8px 8px;
+    }
+
+    .coral-pill {
+      display: inline-block;
+      background: var(--coral);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.78rem;
+      letter-spacing: 0.05em;
+      padding: 6px 16px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+      text-transform: uppercase;
+      box-shadow: 0 4px 16px rgba(238, 106, 94, 0.35);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.3rem, 9vw, 3.6rem);
+      font-weight: 900;
+      color: var(--gold);
+      line-height: 1.08;
+      letter-spacing: 0.02em;
+      text-shadow: 0 6px 20px rgba(0, 0, 0, 0.32);
+      margin-bottom: 10px;
+    }
+
+    .hero-question {
+      font-size: 1.08rem;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 18px;
+    }
+
+    .hero-warning {
+      font-size: 1.38rem;
+      font-weight: 900;
+      color: var(--coral);
+      letter-spacing: 0.02em;
+      margin-bottom: 4px;
+    }
+
+    .hero-sub {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-bottom: 22px;
+    }
+
+    .overview-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      text-align: left;
+    }
+
+    .overview-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-left: 4px solid var(--accent, var(--gold));
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      transition: transform 0.16s ease, background 0.18s ease, border-color 0.18s ease;
+    }
+
+    .overview-card:hover {
+      background: var(--card-bg-hover);
+      transform: translateX(4px);
+    }
+
+    .overview-card h3 {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--accent, var(--gold));
+      letter-spacing: 0.03em;
+      margin-bottom: 2px;
+    }
+
+    .overview-card p {
+      font-size: 0.9rem;
+      color: var(--text-main);
+    }
+
+    .overview-arrow {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    /* Section Header */
+    .sec-head {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .sec-badge {
+      display: inline-block;
+      padding: 5px 15px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.74rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      color: var(--text-dark);
+      background: var(--accent, var(--gold));
+    }
+
+    .sec-head h2 {
+      font-size: clamp(1.55rem, 5vw, 2.2rem);
+      font-weight: 900;
+      letter-spacing: 0.02em;
+      margin-bottom: 4px;
+      color: #ffffff;
+    }
+
+    .sec-head p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .big-stat {
+      margin: 14px auto 16px;
+      text-align: center;
+      padding: 16px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px dashed rgba(244, 197, 66, 0.45);
+      border-radius: var(--radius);
+    }
+
+    .big-stat .num {
+      font-size: 3.1rem;
+      font-weight: 900;
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+
+    .big-stat .desc {
+      font-size: 0.92rem;
+      color: var(--text-main);
+      font-weight: 600;
+    }
+
+    /* Sub-tabs */
+    .sub-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 7px;
+      margin-bottom: 14px;
+    }
+
+    .sub-tabs.two-col {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .sub-tabs.three-col {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    @media (max-width: 520px) {
+      .sub-tabs {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .sub-tab {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: var(--radius-sm);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 10px 8px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      text-align: center;
+      line-height: 1.25;
+    }
+
+    .sub-tab:hover {
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .sub-tab.active {
+      color: var(--text-dark);
+      border-color: transparent;
+      font-weight: 800;
+      background: var(--tab-accent, var(--blue));
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+    }
+
+    /* Color-coding legend filter */
+    .legend-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+      padding: 10px 12px;
+      background: rgba(0, 0, 0, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: var(--radius-sm);
+      margin-bottom: 14px;
+      font-size: 0.78rem;
+    }
+
+    .legend-label {
+      color: var(--gold);
+      font-weight: 800;
+      margin-right: 4px;
+    }
+
+    .legend-chip {
+      border: 1px solid transparent;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-family: inherit;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--text-dark);
+      transition: opacity 0.15s ease, transform 0.15s ease;
+    }
+
+    .legend-chip:hover {
+      transform: scale(1.04);
+    }
+
+    .legend-chip.dimmed {
+      opacity: 0.42;
+    }
+
+    .legend-chip[data-cat="theloai"] { background: var(--blue); }
+    .legend-chip[data-cat="dientich"] { background: var(--gold); }
+    .legend-chip[data-cat="kiao"] { background: var(--pink); }
+    .legend-chip[data-cat="all"] { background: rgba(255,255,255,0.16); color: #fff; }
+
+    /* Numbered Chalk Cards */
+    .card-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .num-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-left: 4px solid var(--accent, var(--blue));
+      border-radius: var(--radius-sm);
+      padding: 13px 14px;
+      transition: opacity 0.2s ease, transform 0.16s ease, box-shadow 0.2s ease;
+    }
+
+    .num-card.highlighted {
+      box-shadow: 0 0 0 2px var(--accent, var(--gold)), 0 8px 22px rgba(0, 0, 0, 0.35);
+      transform: translateX(3px);
+    }
+
+    .num-card.muted {
+      opacity: 0.35;
+    }
+
+    .num-circle {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--accent, var(--blue));
+      color: var(--text-dark);
+      font-weight: 900;
+      font-size: 0.84rem;
+      display: grid;
+      place-items: center;
+      margin-top: 1px;
+    }
+
+    .num-card-body {
+      flex: 1;
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: #fff;
+    }
+
+    .num-card-body small {
+      display: block;
+      margin-top: 4px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    /* Tag Chips */
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 9px;
+    }
+
+    .tag-chip {
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--text-dark);
+      letter-spacing: 0.01em;
+    }
+
+    .c-blue { background: var(--blue); }
+    .c-green { background: var(--green); }
+    .c-yellow { background: var(--yellow); }
+    .c-gold { background: var(--gold); }
+    .c-pink { background: var(--pink); }
+    .c-peach { background: var(--peach); }
+    .c-coral { background: var(--coral); color: #fff; }
+
+    /* Sub-section Heading */
+    .mini-title {
+      text-align: center;
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin: 22px 0 10px;
+    }
+
+    /* Flowchart / Outline Steps */
+    .flow-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .flow-arrow {
+      text-align: center;
+      color: rgba(244, 197, 66, 0.75);
+      font-size: 1.1rem;
+      font-weight: 900;
+      line-height: 1;
+      margin: -2px 0;
+    }
+
+    .flow-box {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-left: 4px solid var(--accent, var(--green));
+      border-radius: var(--radius);
+      padding: 14px 15px;
+    }
+
+    .flow-box-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .flow-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      background: var(--accent, var(--green));
+      color: var(--text-dark);
+      margin-bottom: 6px;
+    }
+
+    .flow-box h4 {
+      font-size: 1rem;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .flow-toggle-icon {
+      font-size: 1rem;
+      color: var(--text-muted);
+      font-weight: 800;
+      flex-shrink: 0;
+      transition: transform 0.2s ease;
+    }
+
+    .flow-box.open .flow-toggle-icon {
+      transform: rotate(180deg);
+    }
+
+    .flow-detail {
+      margin-top: 8px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      display: none;
+    }
+
+    .flow-box.open .flow-detail {
+      display: block;
+    }
+
+    /* Art 2-col grid */
+    .two-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    @media (max-width: 500px) {
+      .two-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .mini-card {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1.5px solid var(--accent, var(--blue));
+      border-radius: var(--radius-sm);
+      padding: 12px;
+    }
+
+    .mini-card h5 {
+      font-size: 0.88rem;
+      font-weight: 900;
+      color: var(--accent, var(--blue));
+      text-transform: uppercase;
+      margin-bottom: 3px;
+    }
+
+    .mini-card p {
+      font-size: 0.84rem;
+      color: var(--text-main);
+    }
+
+    /* Interactive Matrix Table */
+    .matrix-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 14px;
+      overflow-x: auto;
+    }
+
+    .matrix-hint {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .matrix-score {
+      color: var(--green);
+      font-weight: 800;
+    }
+
+    table.matrix {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 430px;
+    }
+
+    table.matrix th {
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--gold);
+      padding: 8px 6px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+      text-align: center;
+    }
+
+    table.matrix th:first-child,
+    table.matrix td:first-child {
+      text-align: left;
+      font-weight: 800;
+      color: var(--pink);
+      white-space: nowrap;
+      padding-left: 8px;
+    }
+
+    table.matrix td {
+      padding: 8px 6px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      text-align: center;
+    }
+
+    .tick-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      border: 1.5px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.05);
+      color: transparent;
+      font-size: 1rem;
+      font-weight: 900;
+      cursor: pointer;
+      display: inline-grid;
+      place-items: center;
+      transition: all 0.15s ease;
+    }
+
+    .tick-btn.checked {
+      background: var(--green);
+      border-color: var(--green);
+      color: var(--text-dark);
+      box-shadow: 0 2px 10px rgba(134, 239, 172, 0.35);
+    }
+
+    /* Example Cards */
+    .example-box {
+      background: var(--card-bg);
+      border: 1px solid rgba(253, 186, 116, 0.35);
+      border-radius: var(--radius);
+      padding: 15px;
+      margin-bottom: 14px;
+    }
+
+    .prompt-box {
+      background: rgba(255, 255, 255, 0.06);
+      border-left: 4px solid var(--peach);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 12px;
+    }
+
+    .prompt-box span {
+      color: var(--peach);
+      font-weight: 900;
+      margin-right: 4px;
+    }
+
+    .solution-toggle {
+      width: 100%;
+      padding: 9px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(253, 186, 116, 0.5);
+      background: rgba(253, 186, 116, 0.14);
+      color: var(--peach);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 800;
+      cursor: pointer;
+      margin-bottom: 10px;
+      transition: background 0.18s ease;
+    }
+
+    .solution-toggle:hover {
+      background: rgba(253, 186, 116, 0.24);
+    }
+
+    .solution-blocks {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .solution-blocks.hidden {
+      display: none;
+    }
+
+    .sol-card {
+      background: rgba(0, 0, 0, 0.22);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+    }
+
+    .sol-tag {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text-dark);
+      margin-bottom: 6px;
+    }
+
+    .sol-card p {
+      font-size: 0.9rem;
+      color: var(--text-main);
+    }
+
+    /* Section Controls (Mark done + Prev/Next) */
+    .sec-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .btn-action {
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .btn-action:hover {
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    .btn-done.done {
+      background: var(--green);
+      color: var(--text-dark);
+      border-color: var(--green);
+    }
+
+    .btn-next {
+      background: var(--gold);
+      color: var(--text-dark);
+      border-color: var(--gold);
+    }
+
+    .btn-next:hover {
+      filter: brightness(1.06);
+    }
+
+    /* CTA Footer Card */
+    .cta-section {
+      padding: 18px 16px 24px;
+      border-top: 1px solid rgba(184, 134, 53, 0.35);
+      background: rgba(6, 24, 19, 0.65);
+      text-align: center;
+    }
+
+    .cta-card {
+      background: #f8fafc;
+      color: #0f172a;
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-align: left;
+      margin: 12px auto 14px;
+      max-width: 520px;
+      box-shadow: var(--shadow);
+    }
+
+    .cta-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #0f4032, #1e6b54);
+      border: 2.5px solid var(--gold);
+      color: var(--gold);
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+
+    .cta-card h4 {
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 2px;
+    }
+
+    .cta-card p {
+      font-size: 0.76rem;
+      color: #475569;
+      line-height: 1.35;
+    }
+
+    .cta-chips {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .cta-slogan {
+      font-size: 0.95rem;
+      font-weight: 900;
+      color: var(--gold);
+      letter-spacing: 0.04em;
+      margin-bottom: 12px;
+    }
+
+    .edu-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: #fff;
+      font-weight: 900;
+      font-size: 1.05rem;
+    }
+
+    .edu-logo small {
+      display: block;
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-align: left;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: #102a22;
+      color: var(--gold);
+      border: 1px solid var(--gold);
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      box-shadow: 0 10px 26px rgba(0,0,0,0.45);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 100;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (min-width: 768px) {
+      body { padding: 24px 16px; }
+      .main-content { padding: 26px 26px 32px; }
+      .top-header { padding: 14px 24px 12px; }
+    }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      .board-shell { border: none; box-shadow: none; }
+      .top-header, .sec-footer, .solution-toggle { display: none; }
+      .section-panel { display: block !important; page-break-after: always; }
+    }
+  </style>
+</head>
+<body>
+  <div class="board-shell">
+    <!-- Sticky Header + Pill Nav -->
+    <header class="top-header">
+      <div class="brand-row">
+        <div class="brand-left">
+          <button class="grade-badge" id="goHomeBtn" type="button" title="Về trang bìa">LỚP 9</button>
+          <div class="brand-text">
+            <div class="brand-title">XUÂN HOÀ WEBSITE</div>
+            <div class="brand-sub">Hưng Thuận · Lớp 9.15 · Trường THCS Tân Bình · Ngữ văn 9</div>
+          </div>
+        </div>
+        <div class="avatar-ring" aria-label="Xuân Hoà Website">XH</div>
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="progress-label" id="progressLabel">0% đã ôn</div>
+      </div>
+
+      <nav class="pill-nav" aria-label="Điều hướng bài giảng">
+        <button class="nav-pill active" data-tab="overview" type="button">TỔNG QUAN</button>
+        <button class="nav-pill" data-tab="dochieu" type="button">ĐỌC HIỂU</button>
+        <button class="nav-pill" data-tab="nlxh" type="button">NLXH</button>
+        <button class="nav-pill" data-tab="nltruyen" type="button">NL TRUYỆN</button>
+        <button class="nav-pill" data-tab="nltho" type="button">NL THƠ</button>
+        <button class="nav-pill" data-tab="vidu" type="button">VÍ DỤ</button>
+      </nav>
+    </header>
+
+    <!-- Main Interactive Content -->
+    <main class="main-content">
+      <!-- 0. TỔNG QUAN -->
+      <section class="section-panel active" id="panel-overview">
+        <div class="hero">
+          <div class="coral-pill">Sắp thi cuối học kì I</div>
+          <h1>NGỮ VĂN 9</h1>
+          <p class="hero-question">Em đã biết mình cần ôn những gì chưa?</p>
+          <div class="hero-warning">ĐỪNG HỌC LAN MAN!</div>
+          <p class="hero-sub">Nắm chắc cấu trúc đề &amp; dạng bài trọng tâm</p>
+
+          <div class="overview-list">
+            <div class="overview-card" style="--accent: var(--blue);" data-jump="dochieu">
+              <div>
+                <h3>PHẦN 1 · ĐỌC HIỂU</h3>
+                <p>5 câu hỏi, 4 thể loại + 6 dạng câu hỏi chung</p>
+              </div>
+              <span class="overview-arrow">→</span>
+            </div>
+            <div class="overview-card" style="--accent: var(--green);" data-jump="nlxh">
+              <div>
+                <h3>PHẦN 2 · VIẾT (DẠNG 1 — NLXH)</h3>
+                <p>Nghị luận xã hội: giải quyết một vấn đề</p>
+              </div>
+              <span class="overview-arrow">→</span>
+            </div>
+            <div class="overview-card" style="--accent: var(--yellow);" data-jump="nltruyen">
+              <div>
+                <h3>PHẦN 2 · VIẾT (DẠNG 2 — NL TRUYỆN)</h3>
+                <p>Phân tích truyện truyền kì &amp; truyện thơ Nôm</p>
+              </div>
+              <span class="overview-arrow">→</span>
+            </div>
+            <div class="overview-card" style="--accent: var(--pink);" data-jump="nltho">
+              <div>
+                <h3>PHẦN 2 · VIẾT (DẠNG 3 — NL THƠ)</h3>
+                <p>2 hướng triển khai: Theo chủ đề &amp; Theo đoạn</p>
+              </div>
+              <span class="overview-arrow">→</span>
+            </div>
+            <div class="overview-card" style="--accent: var(--peach);" data-jump="vidu">
+              <div>
+                <h3>PHẦN 3 · VÍ DỤ CỤ THỂ</h3>
+                <p>Đoạn mẫu &amp; hướng triển khai cho từng dạng đề</p>
+              </div>
+              <span class="overview-arrow">→</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="sec-footer">
+          <span style="font-size:0.8rem;color:var(--text-muted);">Bấm từng thẻ hoặc tab phía trên để bắt đầu ôn</span>
+          <button class="btn-action btn-next" data-jump="dochieu" type="button">Bắt đầu học →</button>
+        </div>
+      </section>
+
+      <!-- 1. ĐỌC HIỂU -->
+      <section class="section-panel" id="panel-dochieu" style="--accent: var(--blue);">
+        <div class="sec-head">
+          <div class="sec-badge" style="background: var(--blue);">PHẦN 1</div>
+          <h2>ĐỌC HIỂU</h2>
+          <p>Văn bản văn học / văn bản nghị luận văn học</p>
+        </div>
+
+        <div class="big-stat">
+          <div class="num">5</div>
+          <div class="desc">câu hỏi tự luận ngắn, phân hóa theo mức độ · 4 thể loại thường gặp</div>
+        </div>
+
+        <div class="sub-tabs" role="tablist" aria-label="4 thể loại đọc hiểu">
+          <button class="sub-tab active" data-genre="stlb" style="--tab-accent: var(--blue);" type="button">Song thất<br/>lục bát</button>
+          <button class="sub-tab" data-genre="tnom" style="--tab-accent: var(--green);" type="button">Truyện thơ<br/>Nôm</button>
+          <button class="sub-tab" data-genre="tky" style="--tab-accent: var(--yellow);" type="button">Truyện<br/>truyền kì</button>
+          <button class="sub-tab" data-genre="nlvh" style="--tab-accent: var(--pink);" type="button">Nghị luận<br/>văn học</button>
+        </div>
+
+        <!-- Color coding interactive legend -->
+        <div class="legend-bar">
+          <span class="legend-label">MẸO MÀU:</span>
+          <button class="legend-chip" data-cat="all" type="button">Tất cả</button>
+          <button class="legend-chip" data-cat="theloai" type="button">Thể loại</button>
+          <button class="legend-chip" data-cat="dientich" type="button">Điển tích / Điển cố</button>
+          <button class="legend-chip" data-cat="kiao" type="button">Yếu tố kì ảo</button>
+        </div>
+
+        <div class="card-stack" id="genreCards"></div>
+
+        <div class="mini-title">6 dạng câu hỏi chung (xuất hiện trong hầu hết đề)</div>
+        <div class="card-stack">
+          <div class="num-card" style="--accent: var(--blue);">
+            <div class="num-circle">1</div>
+            <div class="num-card-body">Văn bản gợi ra vấn đề gì? Vấn đề đó có ý nghĩa thế nào với đời sống hiện nay?</div>
+          </div>
+          <div class="num-card" style="--accent: var(--green);">
+            <div class="num-circle">2</div>
+            <div class="num-card-body">Từ nhân vật A, nhận xét gì về tư tưởng, chủ đề tác phẩm? Thái độ, tình cảm của tác giả với nhân vật?</div>
+          </div>
+          <div class="num-card" style="--accent: var(--gold);">
+            <div class="num-circle">3</div>
+            <div class="num-card-body">Nêu những phẩm chất nổi bật của nhân vật A trong đoạn trích.</div>
+          </div>
+          <div class="num-card" style="--accent: var(--pink);">
+            <div class="num-circle">4</div>
+            <div class="num-card-body">Từ hành động, lời nói của nhân vật A, em có đồng ý với nhận xét được đưa ra? Vì sao?</div>
+          </div>
+          <div class="num-card" style="--accent: var(--coral);">
+            <div class="num-circle" style="color:#fff;">5</div>
+            <div class="num-card-body">Qua đoạn trích, tác giả B muốn gửi gắm thông điệp gì?</div>
+          </div>
+          <div class="num-card" style="--accent: var(--blue);">
+            <div class="num-circle">6</div>
+            <div class="num-card-body">
+              Phân tích tác dụng của biện pháp tu từ
+              <div class="chip-row">
+                <span class="tag-chip c-blue">So sánh</span>
+                <span class="tag-chip c-green">Nhân hóa</span>
+                <span class="tag-chip c-yellow">Ẩn dụ</span>
+                <span class="tag-chip c-pink">Điệp từ</span>
+                <span class="tag-chip c-peach">Điệp ngữ</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sec-footer">
+          <button class="btn-action" data-jump="overview" type="button">← Tổng quan</button>
+          <button class="btn-action btn-done" data-done="dochieu" type="button">Đánh dấu đã ôn</button>
+          <button class="btn-action btn-next" data-jump="nlxh" type="button">NLXH →</button>
+        </div>
+      </section>
+
+      <!-- 2. NLXH -->
+      <section class="section-panel" id="panel-nlxh" style="--accent: var(--green);">
+        <div class="sec-head">
+          <div class="sec-badge" style="background: var(--green);">PHẦN 2 · DẠNG 1</div>
+          <h2>NLXH: GIẢI QUYẾT MỘT VẤN ĐỀ</h2>
+          <p>Bấm từng bước để mở rộng hoặc thu gọn chi tiết</p>
+        </div>
+
+        <div class="flow-wrap">
+          <div class="flow-box open" style="--accent: var(--blue);">
+            <div class="flow-box-header">
+              <div>
+                <div class="flow-badge">Mở bài</div>
+                <h4>Giới thiệu vấn đề + sự cần thiết phải giải quyết</h4>
+              </div>
+              <span class="flow-toggle-icon">⌄</span>
+            </div>
+            <div class="flow-detail">Dẫn dắt ngắn gọn, nêu rõ vấn đề nghị luận và khẳng định vì sao cần giải quyết ngay trong đời sống học sinh hiện nay.</div>
+          </div>
+
+          <div class="flow-arrow">↓</div>
+          <div class="mini-title" style="margin:2px 0;">Thân bài · 4 bước triển khai</div>
+
+          <div class="flow-box open" style="--accent: var(--gold);">
+            <div class="flow-box-header">
+              <div>
+                <div class="flow-badge">Bước 1</div>
+                <h4>Giải thích vấn đề</h4>
+              </div>
+              <span class="flow-toggle-icon">⌄</span>
+            </div>
+            <div class="flow-detail">Làm rõ khái niệm, bản chất của vấn đề bằng lời văn ngắn gọn, dễ hiểu để người đọc nắm đúng trọng tâm.</div>
+          </div>
+
+          <div class="flow-arrow">↓</div>
+
+          <div class="flow-box open" style="--accent: var(--coral);">
+            <div class="flow-box-header">
+              <div>
+                <div class="flow-badge" style="color:#fff;">Bước 2</div>
+                <h4>Phân tích, bàn luận</h4>
+              </div>
+              <span class="flow-toggle-icon">⌄</span>
+            </div>
+            <div class="flow-detail">
+              Triển khai đủ 3 phương diện:
+              <div class="chip-row">
+                <span class="tag-chip c-blue">Thực trạng: biểu hiện</span>
+                <span class="tag-chip c-green">Nguyên nhân: lí do, cơ sở</span>
+                <span class="tag-chip c-pink">Hậu quả / Kết quả / Ý nghĩa</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="flow-arrow">↓</div>
+
+          <div class="flow-box open" style="--accent: var(--green);">
+            <div class="flow-box-header">
+              <div>
+                <div class="flow-badge">Bước 3</div>
+                <h4>Đề xuất giải pháp</h4>
+              </div>
+              <span class="flow-toggle-icon">⌄</span>
+            </div>
+            <div class="flow-detail">Đảm bảo tính <strong>khả thi</strong> và <strong>thuyết phục</strong>. Triển khai mạch lạc: Giải pháp 1 → Giải pháp 2 → các giải pháp tiếp theo (kèm cách làm và hiệu quả).</div>
+          </div>
+
+          <div class="flow-arrow">↓</div>
+
+          <div class="flow-box open" style="--accent: var(--pink);">
+            <div class="flow-box-header">
+              <div>
+                <div class="flow-badge">Bước 4</div>
+                <h4>Mở rộng, phản biện</h4>
+              </div>
+              <span class="flow-toggle-icon">⌄</span>
+            </div>
+            <div class="flow-detail">Phản biện quan điểm trái chiều, các chiều hướng suy nghĩ khác; đồng thời lưu ý điều kiện cần thiết khi thực hiện giải pháp.</div>
+          </div>
+
+          <div class="flow-arrow">↓</div>
+
+          <div class="flow-box open" style="--accent: var(--blue);">
+            <div class="flow-box-header">
+              <div>
+                <div class="flow-badge">Kết bài</div>
+                <h4>Khẳng định + Liên hệ bản thân</h4>
+              </div>
+              <span class="flow-toggle-icon">⌄</span>
+            </div>
+            <div class="flow-detail">
+              Khẳng định tầm quan trọng của việc nhận thức đúng và giải quyết vấn đề. Rút ra bài học liên hệ cho bản thân.
+              <div class="chip-row">
+                <span class="tag-chip c-gold">Lưu ý: Phần liên hệ có thể đặt ở cuối thân bài</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sec-footer">
+          <button class="btn-action" data-jump="dochieu" type="button">← Đọc hiểu</button>
+          <button class="btn-action btn-done" data-done="nlxh" type="button">Đánh dấu đã ôn</button>
+          <button class="btn-action btn-next" data-jump="nltruyen" type="button">NL Truyện →</button>
+        </div>
+      </section>
+
+      <!-- 3. NL TRUYỆN -->
+      <section class="section-panel" id="panel-nltruyen" style="--accent: var(--yellow);">
+        <div class="sec-head">
+          <div class="sec-badge" style="background: var(--yellow);">PHẦN 2 · DẠNG 2</div>
+          <h2>NLVH: PHÂN TÍCH TRUYỆN</h2>
+          <p>Truyện truyền kì · Truyện thơ Nôm</p>
+        </div>
+
+        <div class="flow-wrap">
+          <div class="flow-box open" style="--accent: var(--blue);">
+            <div class="flow-box-header">
+              <div>
+                <div class="flow-badge">Mở bài</div>
+                <h4>Dẫn dắt &amp; giới thiệu vấn đề</h4>
+              </div>
+              <span class="flow-toggle-icon">⌄</span>
+            </div>
+            <div class="flow-detail">
+              Chọn 1 trong 3 cách dẫn dắt:
+              <div class="chip-row">
+                <span class="tag-chip c-blue">Tác giả</span>
+                <span class="tag-chip c-green">Đề tài</span>
+                <span class="tag-chip c-pink">Một nhận định</span>
+              </div>
+              <p style="margin-top:8px;">Sau đó khái quát: tác phẩm thể hiện <strong>[nội dung chủ đề ý nghĩa]</strong> thông qua <strong>[những nét nghệ thuật đặc sắc]</strong>.</p>
+            </div>
+          </div>
+
+          <div class="flow-arrow">↓</div>
+          <div class="mini-title" style="margin:2px 0;">Thân bài · 4 luận điểm</div>
+
+          <div class="flow-box open" style="--accent: var(--blue);">
+            <div class="flow-box-header">
+              <div>
+                <div class="flow-badge">LD1</div>
+                <h4>Khái quát tác giả, tác phẩm</h4>
+              </div>
+              <span class="flow-toggle-icon">⌄</span>
+            </div>
+            <div class="flow-detail">Trình bày ngắn gọn, linh hoạt tùy theo yêu cầu cụ thể của đề bài.</div>
+          </div>
+
+          <div class="flow-box open" style="--accent: var(--green);">
+            <div class="flow-box-header">
+              <div>
+                <div class="flow-badge">LD2</div>
+                <h4>Nội dung chủ đề</h4>
+              </div>
+              <span class="flow-toggle-icon">⌄</span>
+            </div>
+            <div class="flow-detail">
+              Nêu chủ đề, sau đó phân tích làm rõ qua:
+              <div class="chip-row">
+                <span class="tag-chip c-gold">Cốt truyện</span>
+                <span class="tag-chip c-peach">Tình huống truyện</span>
+                <span class="tag-chip c-pink">Hệ thống nhân vật</span>
+                <span class="tag-chip c-green">Tư tưởng, thông điệp</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="flow-box open" style="--accent: var(--gold);">
+            <div class="flow-box-header">
+              <div>
+                <div class="flow-badge">LD3</div>
+                <h4>Đặc sắc nghệ thuật (mỗi yếu tố + tác dụng)</h4>
+              </div>
+              <span class="flow-toggle-icon">⌄</span>
+            </div>
+            <div class="flow-detail">
+              <div class="chip-row">
+                <span class="tag-chip c-blue">Ngôi kể + tác dụng</span>
+                <span class="tag-chip c-green">Giọng điệu + tác dụng</span>
+                <span class="tag-chip c-yellow">Ngôn ngữ + tác dụng</span>
+                <span class="tag-chip c-pink">Cách xây dựng nhân vật</span>
+              </div>
+              <div class="two-grid">
+                <div class="mini-card" style="--accent: var(--pink);">
+                  <h5>Truyền kì</h5>
+                  <p>Nghệ thuật sử dụng yếu tố kì ảo.</p>
+                </div>
+                <div class="mini-card" style="--accent: var(--green);">
+                  <h5>Truyện thơ Nôm</h5>
+                  <p>Bút pháp nghệ thuật, kể chuyện bằng thơ.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flow-box open" style="--accent: var(--peach);">
+            <div class="flow-box-header">
+              <div>
+                <div class="flow-badge">LD4</div>
+                <h4>Đánh giá tác phẩm (không bắt buộc)</h4>
+              </div>
+              <span class="flow-toggle-icon">⌄</span>
+            </div>
+            <div class="flow-detail">Linh hoạt triển khai khi cần thiết để nâng chiều sâu bài viết.</div>
+          </div>
+
+          <div class="flow-arrow">↓</div>
+
+          <div class="flow-box open" style="--accent: var(--blue);">
+            <div class="flow-box-header">
+              <div>
+                <div class="flow-badge">Kết bài</div>
+                <h4>Khẳng định giá trị nội dung &amp; nghệ thuật</h4>
+              </div>
+              <span class="flow-toggle-icon">⌄</span>
+            </div>
+            <div class="flow-detail">Khẳng định lại giá trị văn bản; có thể liên hệ, mở rộng nếu phù hợp.</div>
+          </div>
+        </div>
+
+        <div class="sec-footer">
+          <button class="btn-action" data-jump="nlxh" type="button">← NLXH</button>
+          <button class="btn-action btn-done" data-done="nltruyen" type="button">Đánh dấu đã ôn</button>
+          <button class="btn-action btn-next" data-jump="nltho" type="button">NL Thơ →</button>
+        </div>
+      </section>
+
+      <!-- 4. NL THƠ -->
+      <section class="section-panel" id="panel-nltho" style="--accent: var(--pink);">
+        <div class="sec-head">
+          <div class="sec-badge" style="background: var(--pink);">PHẦN 2 · DẠNG 3</div>
+          <h2>NLVH: PHÂN TÍCH THƠ</h2>
+          <p>2 hướng triển khai — chọn hướng phù hợp với đề bài</p>
+        </div>
+
+        <div class="sub-tabs two-col">
+          <button class="sub-tab active" data-poetry="chude" style="--tab-accent: var(--blue);" type="button">Hướng 1: Theo chủ đề</button>
+          <button class="sub-tab" data-poetry="doan" style="--tab-accent: var(--green);" type="button">Hướng 2: Theo đoạn</button>
+        </div>
+
+        <!-- Hướng 1 -->
+        <div id="poetry-chude" class="flow-wrap">
+          <div class="flow-box open" style="--accent: var(--blue);">
+            <div class="flow-box-header">
+              <div>
+                <div class="flow-badge">Mở bài</div>
+                <h4>Dẫn dắt, giới thiệu vấn đề nghị luận</h4>
+              </div>
+              <span class="flow-toggle-icon">⌄</span>
+            </div>
+            <div class="flow-detail">
+              <div class="chip-row">
+                <span class="tag-chip c-gold">Tên tác phẩm</span>
+                <span class="tag-chip c-green">Tên tác giả</span>
+                <span class="tag-chip c-pink">Câu khái quát chủ đề &amp; nghệ thuật</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="flow-box open" style="--accent: var(--gold);">
+            <div class="flow-box-header">
+              <div>
+                <div class="flow-badge">LD1</div>
+                <h4>Nội dung chủ đề</h4>
+              </div>
+              <span class="flow-toggle-icon">⌄</span>
+            </div>
+            <div class="flow-detail">
+              Nêu chủ đề, phân tích làm rõ qua:
+              <div class="chip-row">
+                <span class="tag-chip c-gold">Nhan đề</span>
+                <span class="tag-chip c-green">Mạch cảm xúc</span>
+                <span class="tag-chip c-pink">Nhân vật trữ tình</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="flow-box open" style="--accent: var(--pink);">
+            <div class="flow-box-header">
+              <div>
+                <div class="flow-badge">LD2</div>
+                <h4>Đặc sắc nghệ thuật</h4>
+              </div>
+              <span class="flow-toggle-icon">⌄</span>
+            </div>
+            <div class="flow-detail">
+              <div class="chip-row">
+                <span class="tag-chip c-blue">Thể thơ</span>
+                <span class="tag-chip c-green">Ngôn ngữ</span>
+                <span class="tag-chip c-yellow">Giọng điệu</span>
+                <span class="tag-chip c-pink">Biện pháp tu từ</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hướng 2 -->
+        <div id="poetry-doan" style="display:none;">
+          <div class="matrix-card">
+            <div class="matrix-hint">
+              <span>Mỗi luận điểm = 1 đoạn thơ (bấm tick để tự kiểm tra khi viết)</span>
+              <span class="matrix-score" id="matrixScore">0/15 ý đã đủ</span>
+            </div>
+            <table class="matrix">
+              <thead>
+                <tr>
+                  <th>Đoạn</th>
+                  <th>Nội dung</th>
+                  <th>Hình ảnh</th>
+                  <th>Từ ngữ</th>
+                  <th>Cảm xúc</th>
+                  <th>Nghệ thuật</th>
+                </tr>
+              </thead>
+              <tbody id="matrixBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="flow-box open" style="--accent: var(--blue); margin-top: 12px;">
+          <div class="flow-box-header">
+            <div>
+              <div class="flow-badge">Kết bài (dùng chung)</div>
+              <h4>Khái quát lại chủ đề &amp; đặc sắc nghệ thuật</h4>
+            </div>
+            <span class="flow-toggle-icon">⌄</span>
+          </div>
+          <div class="flow-detail">
+            Có thể thêm:
+            <div class="chip-row">
+              <span class="tag-chip c-gold">Cảm nhận cá nhân</span>
+              <span class="tag-chip c-green">Ghi nhận tài năng tác giả</span>
+              <span class="tag-chip c-blue">Bài học liên hệ</span>
+              <span class="tag-chip c-pink">Vị trí tác phẩm</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="sec-footer">
+          <button class="btn-action" data-jump="nltruyen" type="button">← NL Truyện</button>
+          <button class="btn-action btn-done" data-done="nltho" type="button">Đánh dấu đã ôn</button>
+          <button class="btn-action btn-next" data-jump="vidu" type="button">Ví dụ mẫu →</button>
+        </div>
+      </section>
+
+      <!-- 5. VÍ DỤ CỤ THỂ -->
+      <section class="section-panel" id="panel-vidu" style="--accent: var(--peach);">
+        <div class="sec-head">
+          <div class="sec-badge" style="background: var(--peach);">PHẦN 3</div>
+          <h2>VÍ DỤ CỤ THỂ</h2>
+          <p>Áp dụng cấu trúc vào từng dạng bài · Có thể ẩn/hiện gợi ý để tự luyện</p>
+        </div>
+
+        <div class="sub-tabs three-col">
+          <button class="sub-tab active" data-ex="all" style="--tab-accent: var(--peach);" type="button">Cả 3 dạng</button>
+          <button class="sub-tab" data-ex="ex1" style="--tab-accent: var(--green);" type="button">Dạng 1 · NLXH</button>
+          <button class="sub-tab" data-ex="ex2" style="--tab-accent: var(--yellow);" type="button">Dạng 2 · Truyện</button>
+        </div>
+
+        <!-- Example 1 -->
+        <article class="example-box" data-ex-item="ex1">
+          <div class="prompt-box"><span>ĐỀ 1 (NLXH):</span> Viết bài văn nghị luận trình bày giải pháp khắc phục thói quen trì hoãn trong học tập của học sinh hiện nay.</div>
+          <button class="solution-toggle" type="button">Ẩn / Hiện đoạn mẫu gợi ý</button>
+          <div class="solution-blocks">
+            <div class="sol-card">
+              <div class="sol-tag c-gold">Giải pháp cốt lõi</div>
+              <p>Để bẻ gãy vòng lặp trì hoãn, giải pháp cốt lõi nằm ở việc tự điều chỉnh thói quen của chính mỗi học sinh thông qua quy tắc chia nhỏ mục tiêu.</p>
+            </div>
+            <div class="sol-card">
+              <div class="sol-tag c-blue">Cách thực hiện</div>
+              <p>Thay vì đặt ra một nhiệm vụ khổng lồ như ôn hết cả học kì trong một tối khiến não bộ nảy sinh tâm lý né tránh, mỗi bạn có thể áp dụng quy tắc 5 phút: tự cam kết ngồi vào bàn học và làm bài tập đầu tiên chỉ trong 5 phút, kết hợp tắt toàn bộ thông báo mạng xã hội.</p>
+            </div>
+            <div class="sol-card">
+              <div class="sol-tag c-green">Hiệu quả</div>
+              <p>Khi đã vượt qua sức ì ban đầu, sự tập trung sẽ tự nhiên kéo dài, biến áp lực thành cảm giác hoàn thành từng chặng nhỏ.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Example 2 -->
+        <article class="example-box" data-ex-item="ex2">
+          <div class="prompt-box"><span>ĐỀ 2 (NLVH TRUYỆN):</span> Phân tích một đoạn trích truyện truyền kì hoặc truyện thơ Nôm ngoài sách giáo khoa (Ví dụ: nhân vật người phụ nữ đức hạnh chịu nỗi oan khuất trong truyện truyền kì).</div>
+          <button class="solution-toggle" type="button">Ẩn / Hiện đoạn mẫu gợi ý</button>
+          <div class="solution-blocks">
+            <div class="sol-card">
+              <div class="sol-tag c-green">Nội dung chủ đề</div>
+              <p>Tác phẩm không chỉ ngợi ca phẩm hạnh thủy chung của người phụ nữ mà còn cất lên tiếng nói xót thương trước nỗi oan khuất của họ trong xã hội cũ.</p>
+            </div>
+            <div class="sol-card">
+              <div class="sol-tag c-pink">Nghệ thuật · Yếu tố kì ảo</div>
+              <p>Điều đặc sắc nằm ở cách tác giả sử dụng yếu tố kì ảo ở phần cuối truyện. Việc nhân vật được giải oan hay hiển linh ở chốn thủy cung không chỉ tạo nên sức hấp dẫn li kì, mà còn gửi gắm ước mơ công lí của nhân dân khi cuộc đời thực chưa thể trả lại sự công bằng cho người lương thiện.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Example 3 -->
+        <article class="example-box" data-ex-item="ex3">
+          <div class="prompt-box"><span>ĐỀ 3 (NLVH THƠ):</span> Phân tích đoạn thơ viết về nỗi nhớ quê hương hoặc tình cảm gia đình, theo thể thơ song thất lục bát hoặc lục bát.</div>
+          <button class="solution-toggle" type="button">Ẩn / Hiện đoạn mẫu gợi ý</button>
+          <div class="solution-blocks">
+            <div class="sol-card">
+              <div class="sol-tag c-blue">Hình ảnh + Thể thơ</div>
+              <p>Nỗi sầu muộn của nhân vật trữ tình được khắc họa đầy ám ảnh qua sự kết hợp giữa hình ảnh thiên nhiên hiu hắt và âm hưởng đặc trưng của thể thơ song thất lục bát.</p>
+            </div>
+            <div class="sol-card">
+              <div class="sol-tag c-gold">Nhịp điệu</div>
+              <p>Hai câu thất nhịp lẻ 3/4 dồn dập như tiếng thở dài nén chặt, nối tiếp bởi cặp lục bát ngân nga như kéo dài nỗi nhớ khôn nguôi.</p>
+            </div>
+            <div class="sol-card">
+              <div class="sol-tag c-pink">Biện pháp tu từ</div>
+              <p>Cùng với ẩn dụ và những từ láy giàu sức gợi, cảnh vật không còn là bức tranh tĩnh tại mà trở thành tấm gương phản chiếu nỗi cô đơn thăm thẳm trong lòng người.</p>
+            </div>
+          </div>
+        </article>
+
+        <div class="sec-footer">
+          <button class="btn-action" data-jump="nltho" type="button">← NL Thơ</button>
+          <button class="btn-action btn-done" data-done="vidu" type="button">Đánh dấu đã ôn</button>
+          <button class="btn-action" id="printBtn" type="button">In / Lưu PDF</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer CTA Card -->
+    <footer class="cta-section">
+      <div class="coral-pill" style="background: var(--gold); color: var(--text-dark); box-shadow:none; margin-bottom:4px;">Xuân Hoà Website</div>
+
+      <div class="cta-card">
+        <div class="cta-avatar">XH</div>
+        <div>
+          <h4>Xuân Hoà Website · Hưng Thuận (9.15 - THCS Tân Bình)</h4>
+          <p>Hệ thống trang web bài giảng, ôn thi Toán · Tiếng Anh · Ngữ văn trực quan, dễ học, dễ nhớ</p>
+        </div>
+      </div>
+
+      <div class="cta-chips">
+        <span class="tag-chip c-blue">Kiến thức trọng tâm</span>
+        <span class="tag-chip c-green">Phương pháp làm bài</span>
+        <span class="tag-chip c-pink">Tài liệu ôn tập</span>
+      </div>
+
+      <div class="cta-slogan">TỰ TIN CHINH PHỤC CÁC KỲ THI!</div>
+
+      <div class="edu-logo">
+        <svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <rect width="36" height="36" rx="10" fill="#145341" stroke="#f4c542" stroke-width="2"/>
+          <path d="M8 12L16 24M16 12L8 24M20 12V24M20 18H27M27 12V24" stroke="#f4c542" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div>
+          XUÂN HOÀ WEBSITE
+          <small>KHƠI NGUỒN TRI THỨC</small>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const GENRE_DATA = {
+      stlb: {
+        accent: "var(--blue)",
+        items: [
+          { num: 1, text: "Xác định thể thơ của đoạn thơ", cat: "theloai", color: "var(--blue)" },
+          { num: 2, text: "Chỉ ra cách gieo vần trong đoạn thơ", cat: "other", color: "var(--green)" },
+          { num: 3, text: "Tìm câu thơ thể hiện tình cảm, cảm xúc, suy nghĩ của nhân vật", cat: "other", color: "var(--peach)" }
+        ]
+      },
+      tnom: {
+        accent: "var(--green)",
+        items: [
+          { num: 1, text: "Xác định thể loại của đoạn trích", cat: "theloai", color: "var(--blue)" },
+          { num: 2, text: "Nêu tác dụng của điển tích, điển cố", cat: "dientich", color: "var(--gold)" },
+          { num: 3, text: "Tìm, chỉ ra yếu tố kì ảo / nêu vai trò của yếu tố kì ảo", cat: "kiao", color: "var(--pink)" }
+        ]
+      },
+      tky: {
+        accent: "var(--yellow)",
+        items: [
+          { num: 1, text: "Chỉ ra lời dẫn của người kể chuyện / nhân vật; lời dẫn trực tiếp hay gián tiếp?", cat: "other", color: "var(--green)" },
+          { num: 2, text: "Nêu ngắn gọn sự việc chính được kể", cat: "other", color: "var(--peach)" },
+          { num: 3, text: "Xác định thể loại của đoạn trích", cat: "theloai", color: "var(--blue)" },
+          { num: 4, text: "Tìm, chỉ ra yếu tố kì ảo / nêu vai trò", cat: "kiao", color: "var(--pink)" },
+          { num: 5, text: "Phân tích tác dụng của điển tích, điển cố", cat: "dientich", color: "var(--gold)" }
+        ]
+      },
+      nlvh: {
+        accent: "var(--pink)",
+        items: [
+          { num: 1, text: "Xác định luận đề của văn bản", cat: "theloai", color: "var(--blue)" },
+          { num: 2, text: "Xác định chủ đề của đoạn trích và căn cứ xác định", cat: "other", color: "var(--peach)" },
+          { num: 3, text: "Chỉ ra phương pháp trình bày của ngữ liệu", cat: "other", color: "var(--green)" }
+        ]
+      }
+    };
+
+    const SECTIONS = ["dochieu", "nlxh", "nltruyen", "nltho", "vidu"];
+    let state = {
+      activeTab: "overview",
+      activeGenre: "stlb",
+      activeCat: "all",
+      done: {},
+      matrix: {}
+    };
+
+    // Load saved progress safely
+    try {
+      const saved = JSON.parse(localStorage.getItem("mh_eduvan_9_progress") || "{}");
+      if (saved.done) state.done = saved.done;
+      if (saved.matrix) state.matrix = saved.matrix;
+    } catch (_) {}
+
+    function saveState() {
+      try {
+        localStorage.setItem("mh_eduvan_9_progress", JSON.stringify({
+          done: state.done,
+          matrix: state.matrix
+        }));
+      } catch (_) {}
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove("show"), 2000);
+    }
+
+    function switchTab(tabId) {
+      state.activeTab = tabId;
+      document.querySelectorAll(".nav-pill").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.tab === tabId);
+      });
+      document.querySelectorAll(".section-panel").forEach(panel => {
+        panel.classList.toggle("active", panel.id === `panel-${tabId}`);
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderGenreCards() {
+      const wrap = document.getElementById("genreCards");
+      const data = GENRE_DATA[state.activeGenre];
+      wrap.innerHTML = data.items.map(item => {
+        const isAll = state.activeCat === "all";
+        const isMatch = item.cat === state.activeCat;
+        const cls = isAll ? "" : (isMatch ? "highlighted" : "muted");
+        return `
+          <div class="num-card ${cls}" style="--accent:${item.color};">
+            <div class="num-circle">${item.num}</div>
+            <div class="num-card-body">${item.text}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function updateProgress() {
+      const count = SECTIONS.filter(k => state.done[k]).length;
+      const pct = Math.round((count / SECTIONS.length) * 100);
+      document.getElementById("progressFill").style.width = `${pct}%`;
+      document.getElementById("progressLabel").textContent = `${pct}% đã ôn (${count}/${SECTIONS.length})`;
+
+      document.querySelectorAll(".btn-done").forEach(btn => {
+        const key = btn.dataset.done;
+        const isDone = !!state.done[key];
+        btn.classList.toggle("done", isDone);
+        btn.textContent = isDone ? "✓ Đã ôn xong" : "Đánh dấu đã ôn";
+      });
+    }
+
+    function renderMatrix() {
+      const rows = ["Đoạn 1", "Đoạn 2", "Đoạn 3"];
+      const cols = ["Nội dung", "Hình ảnh", "Từ ngữ", "Cảm xúc", "Nghệ thuật"];
+      const tbody = document.getElementById("matrixBody");
+      let checkedCount = 0;
+
+      tbody.innerHTML = rows.map((r, ri) => {
+        const cells = cols.map((c, ci) => {
+          const key = `${ri}-${ci}`;
+          const checked = !!state.matrix[key];
+          if (checked) checkedCount++;
+          return `<td><button type="button" class="tick-btn ${checked ? "checked" : ""}" data-mkey="${key}" aria-label="${r} - ${c}">✓</button></td>`;
+        }).join("");
+        return `<tr><td>${r.toUpperCase()}</td>${cells}</tr>`;
+      }).join("");
+
+      document.getElementById("matrixScore").textContent = `${checkedCount}/15 ý đã đủ`;
+    }
+
+    // Event bindings
+    document.getElementById("goHomeBtn").addEventListener("click", () => switchTab("overview"));
+
+    document.querySelectorAll(".nav-pill").forEach(btn => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    });
+
+    document.querySelectorAll("[data-jump]").forEach(el => {
+      el.addEventListener("click", () => switchTab(el.dataset.jump));
+    });
+
+    document.querySelectorAll(".sub-tab[data-genre]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.activeGenre = btn.dataset.genre;
+        document.querySelectorAll(".sub-tab[data-genre]").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderGenreCards();
+      });
+    });
+
+    document.querySelectorAll(".legend-chip").forEach(chip => {
+      chip.addEventListener("click", () => {
+        state.activeCat = chip.dataset.cat;
+        document.querySelectorAll(".legend-chip").forEach(c => {
+          c.classList.toggle("dimmed", state.activeCat !== "all" && c.dataset.cat !== state.activeCat && c.dataset.cat !== "all");
+        });
+        renderGenreCards();
+      });
+    });
+
+    document.querySelectorAll(".flow-box-header").forEach(header => {
+      header.addEventListener("click", () => {
+        header.parentElement.classList.toggle("open");
+      });
+    });
+
+    document.querySelectorAll(".sub-tab[data-poetry]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const mode = btn.dataset.poetry;
+        document.querySelectorAll(".sub-tab[data-poetry]").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("poetry-chude").style.display = mode === "chude" ? "flex" : "none";
+        document.getElementById("poetry-doan").style.display = mode === "doan" ? "block" : "none";
+      });
+    });
+
+    document.getElementById("matrixBody").addEventListener("click", e => {
+      const btn = e.target.closest(".tick-btn");
+      if (!btn) return;
+      const key = btn.dataset.mkey;
+      state.matrix[key] = !state.matrix[key];
+      saveState();
+      renderMatrix();
+    });
+
+    document.querySelectorAll(".sub-tab[data-ex]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const target = btn.dataset.ex;
+        document.querySelectorAll(".sub-tab[data-ex]").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        document.querySelectorAll("[data-ex-item]").forEach(item => {
+          item.style.display = (target === "all" || item.dataset.exItem === target) ? "block" : "none";
+        });
+      });
+    });
+
+    document.querySelectorAll(".solution-toggle").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const blocks = btn.nextElementSibling;
+        blocks.classList.toggle("hidden");
+      });
+    });
+
+    document.querySelectorAll(".btn-done").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const key = btn.dataset.done;
+        state.done[key] = !state.done[key];
+        saveState();
+        updateProgress();
+        showToast(state.done[key] ? "Tuyệt vời! Đã đánh dấu ôn xong phần này." : "Đã bỏ đánh dấu phần này.");
+      });
+    });
+
+    document.getElementById("printBtn").addEventListener("click", () => window.print());
+
+    // Initial render
+    renderGenreCards();
+    renderMatrix();
+    updateProgress();
+  </script>
+</body>
+</html>

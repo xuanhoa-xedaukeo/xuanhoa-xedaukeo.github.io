@@ -1,0 +1,1689 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Toán 9 · Phương Trình Bậc Hai &amp; Hệ Thức Vi-ét — Xuân Hoà Website</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-center: #114738;
+      --bg-mid: #0c3328;
+      --bg-edge: #071e18;
+      --frame-gold: #b88635;
+      --card-bg: rgba(8, 30, 24, 0.84);
+      --card-bg-hover: rgba(16, 52, 42, 0.94);
+      --card-border: rgba(255, 255, 255, 0.13);
+      --text-main: #f5f7f5;
+      --text-muted: #c2d6ce;
+      --text-dark: #0a241c;
+
+      --gold: #f4c542;
+      --coral: #ee6a5e;
+      --blue: #7dd3fc;
+      --green: #86efac;
+      --yellow: #fde047;
+      --pink: #f9a8d4;
+      --peach: #fdba74;
+
+      --radius: 16px;
+      --radius-sm: 11px;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+      color: var(--text-main);
+      background:
+        radial-gradient(ellipse at 50% 15%, var(--bg-center) 0%, var(--bg-mid) 45%, var(--bg-edge) 100%),
+        #071e18;
+      min-height: 100vh;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      padding: 12px;
+    }
+
+    .board-shell {
+      max-width: 740px;
+      margin: 0 auto;
+      min-height: calc(100vh - 24px);
+      background:
+        radial-gradient(circle at 50% 8%, rgba(25, 98, 76, 0.48), transparent 60%),
+        linear-gradient(180deg, rgba(12, 50, 39, 0.96), rgba(7, 30, 24, 0.98));
+      border: 4px solid var(--frame-gold);
+      border-radius: 22px;
+      box-shadow: 0 0 0 1px rgba(255, 224, 150, 0.25) inset, 0 24px 60px rgba(0, 0, 0, 0.55);
+      overflow: clip;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(8, 36, 28, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 12px 16px 10px;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .grade-badge {
+      flex-shrink: 0;
+      background: var(--gold);
+      color: var(--text-dark);
+      font-weight: 900;
+      font-size: 0.78rem;
+      letter-spacing: 0.04em;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 2px 10px rgba(244, 197, 66, 0.3);
+    }
+
+    .brand-title {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: #fff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .avatar-ring {
+      flex-shrink: 0;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: 2.5px solid var(--gold);
+      background: linear-gradient(135deg, #fde68a, #f59e0b);
+      display: grid;
+      place-items: center;
+      color: var(--text-dark);
+      font-weight: 900;
+      font-size: 0.85rem;
+    }
+
+    .progress-wrap {
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .progress-track {
+      flex: 1;
+      height: 5px;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--green), var(--gold));
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .progress-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--gold);
+      white-space: nowrap;
+    }
+
+    .pill-nav {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding: 10px 0 2px;
+      scrollbar-width: none;
+    }
+    .pill-nav::-webkit-scrollbar { display: none; }
+
+    .nav-pill {
+      flex: 0 0 auto;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .nav-pill:hover { background: rgba(255, 255, 255, 0.14); }
+    .nav-pill.active { color: var(--text-dark); border-color: transparent; }
+
+    .nav-pill[data-tab="overview"].active { background: var(--gold); }
+    .nav-pill[data-tab="congthuc"].active { background: var(--blue); }
+    .nav-pill[data-tab="dang1"].active { background: var(--green); }
+    .nav-pill[data-tab="dang2"].active { background: var(--yellow); }
+    .nav-pill[data-tab="meobay"].active { background: var(--pink); }
+    .nav-pill[data-tab="baitap"].active { background: var(--peach); }
+
+    .main-content { flex: 1; padding: 20px 16px 28px; }
+    .section-panel { display: none; animation: fadeSlide 0.28s ease; }
+    .section-panel.active { display: block; }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero { text-align: center; padding: 16px 6px 8px; }
+
+    .coral-pill {
+      display: inline-block;
+      background: var(--coral);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.76rem;
+      letter-spacing: 0.05em;
+      padding: 6px 16px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 8vw, 3.2rem);
+      font-weight: 900;
+      color: var(--gold);
+      line-height: 1.1;
+      margin-bottom: 10px;
+    }
+
+    .hero-question { font-size: 1.04rem; font-weight: 600; color: #fff; margin-bottom: 14px; }
+    .hero-warning { font-size: 1.3rem; font-weight: 900; color: var(--coral); margin-bottom: 4px; }
+    .hero-sub { font-size: 0.92rem; color: var(--text-muted); font-weight: 600; margin-bottom: 20px; }
+
+    .overview-list { display: flex; flex-direction: column; gap: 11px; text-align: left; }
+
+    .overview-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-left: 4px solid var(--accent, var(--gold));
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      transition: transform 0.16s ease, background 0.18s ease;
+    }
+
+    .overview-card:hover { background: var(--card-bg-hover); transform: translateX(4px); }
+    .overview-card h3 { font-size: 0.9rem; font-weight: 800; color: var(--accent, var(--gold)); margin-bottom: 2px; }
+    .overview-card p { font-size: 0.88rem; color: var(--text-main); }
+    .overview-arrow { font-size: 1.1rem; font-weight: 800; color: var(--text-muted); }
+
+    .sec-head { text-align: center; margin-bottom: 16px; }
+    .sec-badge {
+      display: inline-block;
+      padding: 5px 15px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.74rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      color: var(--text-dark);
+      background: var(--accent, var(--gold));
+    }
+    .sec-head h2 { font-size: clamp(1.45rem, 5vw, 2.05rem); font-weight: 900; color: #fff; margin-bottom: 4px; }
+    .sec-head p { font-size: 0.9rem; color: var(--text-muted); }
+
+    .sub-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-bottom: 14px; }
+    @media (max-width: 480px) { .sub-tabs.wrap-sm { grid-template-columns: 1fr; } }
+
+    .sub-tab {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: var(--radius-sm);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 10px 8px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .sub-tab.active {
+      color: var(--text-dark);
+      border-color: transparent;
+      font-weight: 800;
+      background: var(--tab-accent, var(--blue));
+    }
+
+    /* Formula display boxes */
+    .formula-box {
+      background: rgba(0, 0, 0, 0.28);
+      border: 1.5px solid var(--accent, var(--blue));
+      border-radius: var(--radius);
+      padding: 16px;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .formula-title {
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent, var(--blue));
+      margin-bottom: 8px;
+    }
+
+    .math-main {
+      font-size: clamp(1.18rem, 4vw, 1.5rem);
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: 0.02em;
+      margin-bottom: 6px;
+    }
+
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 3px;
+      line-height: 1.1;
+      font-size: 0.92em;
+    }
+    .frac .num { border-bottom: 2px solid currentColor; padding: 0 5px 2px; }
+    .frac .den { padding: 2px 5px 0; }
+
+    .formula-note { font-size: 0.85rem; color: var(--text-muted); }
+
+    .card-stack { display: flex; flex-direction: column; gap: 10px; }
+
+    .num-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-left: 4px solid var(--accent, var(--blue));
+      border-radius: var(--radius-sm);
+      padding: 13px 14px;
+    }
+
+    .num-card.highlighted {
+      box-shadow: 0 0 0 2px var(--accent, var(--gold));
+      transform: translateX(3px);
+    }
+    .num-card.muted { opacity: 0.34; }
+
+    .num-circle {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--accent, var(--blue));
+      color: var(--text-dark);
+      font-weight: 900;
+      font-size: 0.84rem;
+      display: grid;
+      place-items: center;
+    }
+
+    .num-card-body { flex: 1; font-size: 0.92rem; color: #fff; font-weight: 600; }
+    .num-card-body small { display: block; margin-top: 4px; font-size: 0.82rem; font-weight: 500; color: var(--text-muted); }
+
+    .chip-row { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 8px; }
+    .tag-chip {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--text-dark);
+    }
+    .c-blue { background: var(--blue); }
+    .c-green { background: var(--green); }
+    .c-yellow { background: var(--yellow); }
+    .c-gold { background: var(--gold); }
+    .c-pink { background: var(--pink); }
+    .c-peach { background: var(--peach); }
+    .c-coral { background: var(--coral); color: #fff; }
+
+    /* Interactive Calculator Card */
+    .calc-card {
+      background: rgba(16, 56, 44, 0.72);
+      border: 1.5px solid rgba(134, 239, 172, 0.45);
+      border-radius: var(--radius);
+      padding: 15px;
+      margin-top: 16px;
+    }
+    .calc-card h4 { font-size: 0.95rem; font-weight: 800; color: var(--green); margin-bottom: 10px; }
+    .calc-inputs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 9px;
+      margin-bottom: 12px;
+    }
+    .field label {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+    .field input {
+      width: 100%;
+      padding: 9px 10px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(0, 0, 0, 0.35);
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      text-align: center;
+    }
+    .calc-output {
+      background: rgba(0, 0, 0, 0.28);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      font-size: 0.88rem;
+      color: #fff;
+      line-height: 1.65;
+    }
+
+    /* Flowchart */
+    .flow-wrap { display: flex; flex-direction: column; gap: 8px; }
+    .flow-arrow { text-align: center; color: rgba(244, 197, 66, 0.75); font-size: 1.05rem; font-weight: 900; line-height: 1; }
+    .flow-box {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-left: 4px solid var(--accent, var(--green));
+      border-radius: var(--radius);
+      padding: 13px 15px;
+    }
+    .flow-box-header { display: flex; align-items: center; justify-content: space-between; cursor: pointer; gap: 8px; }
+    .flow-badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      background: var(--accent, var(--green));
+      color: var(--text-dark);
+      margin-bottom: 5px;
+    }
+    .flow-box h4 { font-size: 0.96rem; font-weight: 800; color: #fff; }
+    .flow-detail { margin-top: 7px; font-size: 0.88rem; color: var(--text-muted); display: none; }
+    .flow-box.open .flow-detail { display: block; }
+
+    /* Legend */
+    .legend-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+      padding: 10px 12px;
+      background: rgba(0, 0, 0, 0.22);
+      border-radius: var(--radius-sm);
+      margin-bottom: 14px;
+      font-size: 0.78rem;
+    }
+    .legend-label { color: var(--gold); font-weight: 800; }
+    .legend-chip {
+      border: none;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-family: inherit;
+      font-size: 0.73rem;
+      font-weight: 800;
+      cursor: pointer;
+      color: var(--text-dark);
+    }
+    .legend-chip[data-cat="all"] { background: rgba(255,255,255,0.18); color: #fff; }
+    .legend-chip[data-cat="doixung"] { background: var(--blue); }
+    .legend-chip[data-cat="timm"] { background: var(--gold); }
+    .legend-chip[data-cat="lappt"] { background: var(--pink); }
+
+    /* Checklist Trap List */
+    .trap-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-left: 4px solid var(--pink);
+      border-radius: var(--radius-sm);
+      padding: 13px 14px;
+      cursor: pointer;
+    }
+    .tick-btn {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1.5px solid rgba(255, 255, 255, 0.3);
+      background: rgba(255, 255, 255, 0.05);
+      color: transparent;
+      font-size: 0.95rem;
+      font-weight: 900;
+      display: grid;
+      place-items: center;
+      margin-top: 2px;
+    }
+    .trap-item.checked .tick-btn {
+      background: var(--green);
+      border-color: var(--green);
+      color: var(--text-dark);
+    }
+    .trap-item.checked strong { color: var(--green); }
+
+    /* Examples & Quiz */
+    .example-box {
+      background: var(--card-bg);
+      border: 1px solid rgba(253, 186, 116, 0.35);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+    .prompt-box {
+      background: rgba(255, 255, 255, 0.06);
+      border-left: 4px solid var(--peach);
+      border-radius: var(--radius-sm);
+      padding: 11px 13px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .prompt-box span { color: var(--peach); font-weight: 900; }
+
+    .solution-toggle {
+      width: 100%;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(253, 186, 116, 0.5);
+      background: rgba(253, 186, 116, 0.14);
+      color: var(--peach);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+      margin-bottom: 10px;
+    }
+    .solution-blocks.hidden { display: none; }
+    .sol-card {
+      background: rgba(0, 0, 0, 0.24);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      font-size: 0.88rem;
+    }
+    .sol-tag {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      color: var(--text-dark);
+      margin-bottom: 5px;
+    }
+
+    .quiz-box {
+      background: rgba(125, 211, 252, 0.08);
+      border: 1px solid rgba(125, 211, 252, 0.3);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-top: 16px;
+    }
+    .quiz-box h4 { color: var(--blue); font-size: 0.95rem; font-weight: 800; margin-bottom: 10px; }
+    .quiz-q { margin-bottom: 12px; }
+    .quiz-q p { font-size: 0.9rem; font-weight: 700; margin-bottom: 7px; }
+    .quiz-opts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; }
+    .quiz-opt {
+      padding: 8px 10px;
+      border-radius: 9px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.06);
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .quiz-opt.correct { background: var(--green); color: var(--text-dark); border-color: var(--green); }
+    .quiz-opt.wrong { background: var(--coral); color: #fff; border-color: var(--coral); }
+    .quiz-msg { font-size: 0.8rem; color: var(--gold); margin-top: 5px; font-weight: 600; }
+
+    .sec-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .btn-action {
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .btn-done.done { background: var(--green); color: var(--text-dark); border-color: var(--green); }
+    .btn-next { background: var(--gold); color: var(--text-dark); border-color: var(--gold); }
+
+    /* Footer CTA */
+    .cta-section {
+      padding: 18px 16px 24px;
+      border-top: 1px solid rgba(184, 134, 53, 0.35);
+      background: rgba(6, 24, 19, 0.65);
+      text-align: center;
+    }
+    .cta-card {
+      background: #f8fafc;
+      color: #0f172a;
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-align: left;
+      margin: 10px auto 14px;
+      max-width: 520px;
+      box-shadow: var(--shadow);
+    }
+    .cta-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #0f4032, #1e6b54);
+      border: 2.5px solid var(--gold);
+      color: var(--gold);
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+    .cta-card h4 { font-size: 0.94rem; font-weight: 800; margin-bottom: 2px; }
+    .cta-card p { font-size: 0.76rem; color: #475569; }
+    .cta-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 12px; }
+    .cta-slogan { font-size: 0.94rem; font-weight: 900; color: var(--gold); letter-spacing: 0.04em; margin-bottom: 10px; }
+    .edu-logo { display: inline-flex; align-items: center; gap: 10px; color: #fff; font-weight: 900; font-size: 1.02rem; }
+    .edu-logo small { display: block; font-size: 0.66rem; color: var(--text-muted); font-weight: 600; letter-spacing: 0.08em; text-align: left; }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: #102a22;
+      color: var(--gold);
+      border: 1px solid var(--gold);
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 100;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (min-width: 768px) {
+      body { padding: 24px 16px; }
+      .main-content { padding: 26px 26px 32px; }
+    }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .board-shell { border: none; box-shadow: none; }
+      .top-header, .sec-footer, .solution-toggle, .calc-card { display: none; }
+      .section-panel { display: block !important; page-break-after: always; }
+    }
+  
+    /* Floating AI Study Assistant */
+    .ai-fab {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 90;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 17px;
+      border-radius: 999px;
+      border: 2px solid var(--gold);
+      background: linear-gradient(135deg, #0f4737, #082920);
+      color: var(--gold);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5), 0 0 0 3px rgba(244, 197, 66, 0.16);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .ai-fab:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.58), 0 0 0 4px rgba(244, 197, 66, 0.25);
+    }
+    .ai-drawer {
+      position: fixed;
+      right: 18px;
+      bottom: 76px;
+      width: min(390px, calc(100vw - 24px));
+      height: min(520px, calc(100vh - 108px));
+      z-index: 95;
+      background: #0a2920;
+      border: 2px solid var(--frame-gold);
+      border-radius: 20px;
+      box-shadow: 0 22px 56px rgba(0, 0, 0, 0.65);
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .ai-drawer.open { display: flex; animation: fadeSlide 0.22s ease; }
+    .ai-head {
+      padding: 11px 14px;
+      background: rgba(6, 26, 20, 0.96);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .ai-head-left { display: flex; align-items: center; gap: 9px; }
+    .ai-dot {
+      width: 34px; height: 34px; border-radius: 50%;
+      background: var(--gold); color: var(--text-dark);
+      display: grid; place-items: center; font-weight: 900; font-size: 0.78rem;
+    }
+    .ai-head h4 { font-size: 0.9rem; font-weight: 800; color: #fff; line-height: 1.2; }
+    .ai-head small { font-size: 0.7rem; color: var(--green); font-weight: 600; }
+    .ai-head-btns { display: flex; gap: 5px; }
+    .ai-icon-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: var(--text-main);
+      border-radius: 8px;
+      padding: 4px 8px;
+      font-family: inherit;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .ai-icon-btn:hover { background: rgba(255, 255, 255, 0.16); }
+    .ai-settings {
+      display: none;
+      padding: 9px 12px;
+      background: rgba(0, 0, 0, 0.3);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+    .ai-settings.open { display: block; }
+    .ai-settings-row { display: flex; gap: 6px; margin-top: 6px; }
+    .ai-settings input {
+      flex: 1; padding: 6px 8px; border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.2);
+      background: rgba(0,0,0,0.35); color: #fff; font-size: 0.74rem;
+    }
+    .ai-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .ai-msg {
+      max-width: 88%;
+      padding: 9px 12px;
+      border-radius: 13px;
+      font-size: 0.84rem;
+      line-height: 1.5;
+      white-space: pre-wrap;
+    }
+    .ai-msg.bot {
+      align-self: flex-start;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--text-main);
+      border-bottom-left-radius: 4px;
+    }
+    .ai-msg.user {
+      align-self: flex-end;
+      background: var(--gold);
+      color: var(--text-dark);
+      font-weight: 600;
+      border-bottom-right-radius: 4px;
+    }
+    .ai-suggest {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 7px 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      scrollbar-width: none;
+    }
+    .ai-suggest::-webkit-scrollbar { display: none; }
+    .ai-chip {
+      flex: 0 0 auto;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(125, 211, 252, 0.45);
+      background: rgba(125, 211, 252, 0.12);
+      color: var(--blue);
+      font-family: inherit;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .ai-chip:hover { background: rgba(125, 211, 252, 0.22); }
+    .ai-input-row {
+      display: flex;
+      gap: 7px;
+      padding: 10px 12px;
+      background: rgba(6, 26, 20, 0.96);
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .ai-input-row input {
+      flex: 1;
+      padding: 9px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.84rem;
+      outline: none;
+    }
+    .ai-input-row input:focus { border-color: var(--gold); }
+    .ai-send {
+      padding: 9px 15px;
+      border-radius: 999px;
+      border: none;
+      background: var(--gold);
+      color: var(--text-dark);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    @media print { .ai-fab, .ai-drawer { display: none !important; } }
+
+  </style>
+</head>
+<body>
+  <div class="board-shell">
+    <header class="top-header">
+      <div class="brand-row">
+        <div class="brand-left">
+          <button class="grade-badge" id="goHomeBtn" type="button">TOÁN 9</button>
+          <div>
+            <div class="brand-title">XUÂN HOÀ WEBSITE</div>
+            <div class="brand-sub">Hưng Thuận · Lớp 9.15 · Trường THCS Tân Bình · Toán 9</div>
+          </div>
+        </div>
+        <div class="avatar-ring" aria-label="Xuân Hoà Website">XH</div>
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+        <div class="progress-label" id="progressLabel">0% đã ôn</div>
+      </div>
+
+      <nav class="pill-nav" aria-label="Điều hướng bài giảng Toán">
+        <button class="nav-pill active" data-tab="overview" type="button">TỔNG QUAN</button>
+        <button class="nav-pill" data-tab="congthuc" type="button">CÔNG THỨC</button>
+        <button class="nav-pill" data-tab="dang1" type="button">DẠNG 1</button>
+        <button class="nav-pill" data-tab="dang2" type="button">DẠNG 2</button>
+        <button class="nav-pill" data-tab="meobay" type="button">MẸO &amp; BẪY</button>
+        <button class="nav-pill" data-tab="baitap" type="button">BÀI TẬP</button>
+      </nav>
+    </header>
+
+    <main class="main-content">
+      <!-- TỔNG QUAN -->
+      <section class="section-panel active" id="panel-overview">
+        <div class="hero">
+          <div class="coral-pill">Trọng tâm thi vào 10</div>
+          <h1>TOÁN 9</h1>
+          <p class="hero-question">Phương trình bậc hai &amp; Hệ thức Vi-ét</p>
+          <div class="hero-warning">CHẮC ĐIỂM 100%!</div>
+          <p class="hero-sub">Gọn công thức · Rõ từng bước · Tự bấm kiểm tra nghiệm</p>
+
+          <div class="overview-list">
+            <div class="overview-card" style="--accent: var(--blue);" data-jump="congthuc">
+              <div>
+                <h3>PHẦN 1 · CÔNG THỨC CỐT LÕI</h3>
+                <p>Δ, Δ' thu gọn và hệ thức Vi-ét chuẩn</p>
+              </div>
+              <span class="overview-arrow">→</span>
+            </div>
+            <div class="overview-card" style="--accent: var(--green);" data-jump="dang1">
+              <div>
+                <h3>PHẦN 2 · DẠNG 1 — GIẢI PHƯƠNG TRÌNH</h3>
+                <p>Sơ đồ 4 bước + Máy tính Δ &amp; nghiệm trực tiếp</p>
+              </div>
+              <span class="overview-arrow">→</span>
+            </div>
+            <div class="overview-card" style="--accent: var(--yellow);" data-jump="dang2">
+              <div>
+                <h3>PHẦN 3 · DẠNG 2 — ỨNG DỤNG VI-ÉT</h3>
+                <p>Biến đổi đối xứng, tìm m, lập phương trình</p>
+              </div>
+              <span class="overview-arrow">→</span>
+            </div>
+            <div class="overview-card" style="--accent: var(--pink);" data-jump="meobay">
+              <div>
+                <h3>PHẦN 4 · MẸO NHANH &amp; BẪY MẤT ĐIỂM</h3>
+                <p>Checklist 5 lỗi học sinh hay mắc nhất</p>
+              </div>
+              <span class="overview-arrow">→</span>
+            </div>
+            <div class="overview-card" style="--accent: var(--peach);" data-jump="baitap">
+              <div>
+                <h3>PHẦN 5 · VÍ DỤ MẪU &amp; MINI-QUIZ</h3>
+                <p>3 bài tự luận ẩn/hiện đáp án + trắc nghiệm nhanh</p>
+              </div>
+              <span class="overview-arrow">→</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="sec-footer">
+          <span style="font-size:0.8rem;color:var(--text-muted);">Chạm từng thẻ để bắt đầu học</span>
+          <button class="btn-action btn-next" data-jump="congthuc" type="button">Xem công thức →</button>
+        </div>
+      </section>
+
+      <!-- CÔNG THỨC -->
+      <section class="section-panel" id="panel-congthuc" style="--accent: var(--blue);">
+        <div class="sec-head">
+          <div class="sec-badge" style="background: var(--blue);">PHẦN 1</div>
+          <h2>CÔNG THỨC CỐT LÕI</h2>
+          <p>Dạng tổng quát: ax² + bx + c = 0 (với a ≠ 0)</p>
+        </div>
+
+        <div class="sub-tabs">
+          <button class="sub-tab active" data-fm="delta" style="--tab-accent: var(--blue);" type="button">Delta (Δ)</button>
+          <button class="sub-tab" data-fm="deltap" style="--tab-accent: var(--green);" type="button">Thu gọn (Δ')</button>
+          <button class="sub-tab" data-fm="viet" style="--tab-accent: var(--yellow);" type="button">Vi-ét</button>
+        </div>
+
+        <div id="fm-delta">
+          <div class="formula-box" style="--accent: var(--blue);">
+            <div class="formula-title">Biệt thức Delta</div>
+            <div class="math-main">Δ = b² − 4ac</div>
+            <div class="formula-note">Dùng cho mọi phương trình bậc hai ax² + bx + c = 0 (a ≠ 0)</div>
+          </div>
+          <div class="card-stack">
+            <div class="num-card" style="--accent: var(--green);">
+              <div class="num-circle">1</div>
+              <div class="num-card-body">
+                <strong>Δ &gt; 0:</strong> Phương trình có 2 nghiệm phân biệt
+                <div style="margin-top:6px;">
+                  x₁ = <span class="frac"><span class="num">−b + √Δ</span><span class="den">2a</span></span>
+                  &nbsp;&nbsp;và&nbsp;&nbsp;
+                  x₂ = <span class="frac"><span class="num">−b − √Δ</span><span class="den">2a</span></span>
+                </div>
+              </div>
+            </div>
+            <div class="num-card" style="--accent: var(--gold);">
+              <div class="num-circle">2</div>
+              <div class="num-card-body">
+                <strong>Δ = 0:</strong> Phương trình có nghiệm kép
+                <div style="margin-top:6px;">x₁ = x₂ = <span class="frac"><span class="num">−b</span><span class="den">2a</span></span></div>
+              </div>
+            </div>
+            <div class="num-card" style="--accent: var(--coral);">
+              <div class="num-circle" style="color:#fff;">3</div>
+              <div class="num-card-body"><strong>Δ &lt; 0:</strong> Phương trình <strong>vô nghiệm</strong> trên ℝ.</div>
+            </div>
+          </div>
+        </div>
+
+        <div id="fm-deltap" style="display:none;">
+          <div class="formula-box" style="--accent: var(--green);">
+            <div class="formula-title">Đặt b' = b / 2 (khi b chẵn)</div>
+            <div class="math-main">Δ' = b'² − ac</div>
+            <div class="formula-note">Tính nhanh, giảm sai sót khi hệ số b là số chẵn!</div>
+          </div>
+          <div class="card-stack">
+            <div class="num-card" style="--accent: var(--green);">
+              <div class="num-circle">1</div>
+              <div class="num-card-body">
+                <strong>Δ' &gt; 0:</strong> Hai nghiệm phân biệt
+                <div style="margin-top:6px;">
+                  x₁ = <span class="frac"><span class="num">−b' + √Δ'</span><span class="den">a</span></span>
+                  &nbsp;&nbsp;và&nbsp;&nbsp;
+                  x₂ = <span class="frac"><span class="num">−b' − √Δ'</span><span class="den">a</span></span>
+                </div>
+              </div>
+            </div>
+            <div class="num-card" style="--accent: var(--gold);">
+              <div class="num-circle">2</div>
+              <div class="num-card-body"><strong>Δ' = 0:</strong> Nghiệm kép x₁ = x₂ = −b' / a.</div>
+            </div>
+            <div class="num-card" style="--accent: var(--coral);">
+              <div class="num-circle" style="color:#fff;">3</div>
+              <div class="num-card-body"><strong>Δ' &lt; 0:</strong> Phương trình vô nghiệm.</div>
+            </div>
+          </div>
+        </div>
+
+        <div id="fm-viet" style="display:none;">
+          <div class="formula-box" style="--accent: var(--yellow);">
+            <div class="formula-title">Điều kiện tiên quyết: a ≠ 0 và Δ ≥ 0</div>
+            <div class="math-main">
+              S = x₁ + x₂ = <span class="frac"><span class="num">−b</span><span class="den">a</span></span>
+              &nbsp;&nbsp;|&nbsp;&nbsp;
+              P = x₁ · x₂ = <span class="frac"><span class="num">c</span><span class="den">a</span></span>
+            </div>
+            <div class="formula-note">Phải chứng minh phương trình có nghiệm (Δ ≥ 0) trước khi áp dụng!</div>
+          </div>
+          <div class="card-stack">
+            <div class="num-card" style="--accent: var(--blue);">
+              <div class="num-circle">1</div>
+              <div class="num-card-body">
+                Nhẩm nghiệm đặc biệt 1: <strong>a + b + c = 0</strong>
+                <small>Suy ra: x₁ = 1 ; x₂ = c / a</small>
+              </div>
+            </div>
+            <div class="num-card" style="--accent: var(--pink);">
+              <div class="num-circle">2</div>
+              <div class="num-card-body">
+                Nhẩm nghiệm đặc biệt 2: <strong>a − b + c = 0</strong>
+                <small>Suy ra: x₁ = −1 ; x₂ = −c / a</small>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sec-footer">
+          <button class="btn-action" data-jump="overview" type="button">← Tổng quan</button>
+          <button class="btn-action btn-done" data-done="congthuc" type="button">Đánh dấu đã ôn</button>
+          <button class="btn-action btn-next" data-jump="dang1" type="button">Dạng 1 →</button>
+        </div>
+      </section>
+
+      <!-- DẠNG 1 + CALCULATOR -->
+      <section class="section-panel" id="panel-dang1" style="--accent: var(--green);">
+        <div class="sec-head">
+          <div class="sec-badge" style="background: var(--green);">DẠNG 1</div>
+          <h2>GIẢI PHƯƠNG TRÌNH BẬC HAI</h2>
+          <p>Quy trình 4 bước chuẩn trình bày tự luận</p>
+        </div>
+
+        <div class="flow-wrap">
+          <div class="flow-box open" style="--accent: var(--blue);">
+            <div class="flow-box-header">
+              <div><div class="flow-badge">Bước 1</div><h4>Xác định hệ số a, b, c</h4></div>
+              <span>⌄</span>
+            </div>
+            <div class="flow-detail">Đưa về đúng dạng ax² + bx + c = 0. Chú ý lấy kèm dấu âm phía trước hệ số!</div>
+          </div>
+          <div class="flow-arrow">↓</div>
+          <div class="flow-box open" style="--accent: var(--gold);">
+            <div class="flow-box-header">
+              <div><div class="flow-badge">Bước 2</div><h4>Tính Δ (hoặc Δ')</h4></div>
+              <span>⌄</span>
+            </div>
+            <div class="flow-detail">Nếu b chẵn nên dùng Δ' = b'² − ac để số nhỏ, khó tính nhầm.</div>
+          </div>
+          <div class="flow-arrow">↓</div>
+          <div class="flow-box open" style="--accent: var(--pink);">
+            <div class="flow-box-header">
+              <div><div class="flow-badge">Bước 3</div><h4>So sánh Δ với 0</h4></div>
+              <span>⌄</span>
+            </div>
+            <div class="flow-detail">Khẳng định số nghiệm: Δ &gt; 0 (2 nghiệm phân biệt), Δ = 0 (nghiệm kép), Δ &lt; 0 (vô nghiệm).</div>
+          </div>
+          <div class="flow-arrow">↓</div>
+          <div class="flow-box open" style="--accent: var(--green);">
+            <div class="flow-box-header">
+              <div><div class="flow-badge">Bước 4</div><h4>Tính nghiệm &amp; Kết luận tập nghiệm S</h4></div>
+              <span>⌄</span>
+            </div>
+            <div class="flow-detail">Viết rõ S = {x₁; x₂} hoặc S = ∅. Thử lại bằng máy tính hoặc tổng/tích Vi-ét.</div>
+          </div>
+        </div>
+
+        <div class="calc-card">
+          <h4>Máy tính thử Δ &amp; nghiệm trực tiếp (ax² + bx + c = 0)</h4>
+          <div class="calc-inputs">
+            <div class="field"><label for="inpA">Hệ số a</label><input id="inpA" type="number" step="any" value="1" /></div>
+            <div class="field"><label for="inpB">Hệ số b</label><input id="inpB" type="number" step="any" value="-5" /></div>
+            <div class="field"><label for="inpC">Hệ số c</label><input id="inpC" type="number" step="any" value="6" /></div>
+          </div>
+          <div class="calc-output" id="calcOutput"></div>
+        </div>
+
+        <div class="sec-footer">
+          <button class="btn-action" data-jump="congthuc" type="button">← Công thức</button>
+          <button class="btn-action btn-done" data-done="dang1" type="button">Đánh dấu đã ôn</button>
+          <button class="btn-action btn-next" data-jump="dang2" type="button">Dạng 2 →</button>
+        </div>
+      </section>
+
+      <!-- DẠNG 2 -->
+      <section class="section-panel" id="panel-dang2" style="--accent: var(--yellow);">
+        <div class="sec-head">
+          <div class="sec-badge" style="background: var(--yellow);">DẠNG 2</div>
+          <h2>ỨNG DỤNG HỆ THỨC VI-ÉT</h2>
+          <p>Bấm lọc màu theo nhóm bài thường gặp trong đề thi</p>
+        </div>
+
+        <div class="legend-bar">
+          <span class="legend-label">MẸO MÀU:</span>
+          <button class="legend-chip" data-cat="all" type="button">Tất cả</button>
+          <button class="legend-chip" data-cat="doixung" type="button">Biến đổi đối xứng</button>
+          <button class="legend-chip" data-cat="timm" type="button">Tìm tham số m</button>
+          <button class="legend-chip" data-cat="lappt" type="button">Lập phương trình</button>
+        </div>
+
+        <div class="card-stack" id="vietCards">
+          <div class="num-card" data-cat="doixung" style="--accent: var(--blue);">
+            <div class="num-circle">1</div>
+            <div class="num-card-body">x₁² + x₂² = (x₁ + x₂)² − 2x₁x₂ = S² − 2P</div>
+          </div>
+          <div class="num-card" data-cat="doixung" style="--accent: var(--blue);">
+            <div class="num-circle">2</div>
+            <div class="num-card-body">1/x₁ + 1/x₂ = (x₁ + x₂) / (x₁x₂) = S / P <small>Điều kiện: x₁ ≠ 0, x₂ ≠ 0 (tức c ≠ 0).</small></div>
+          </div>
+          <div class="num-card" data-cat="doixung" style="--accent: var(--blue);">
+            <div class="num-circle">3</div>
+            <div class="num-card-body">|x₁ − x₂| = √[(x₁ + x₂)² − 4x₁x₂] = √(S² − 4P)</div>
+          </div>
+          <div class="num-card" data-cat="timm" style="--accent: var(--gold);">
+            <div class="num-circle">4</div>
+            <div class="num-card-body">Tìm m để PT có 2 nghiệm thỏa mãn biểu thức cho trước <small>Bước 1: ĐK a ≠ 0 và Δ ≥ 0 → Bước 2: Dùng Vi-ét thay S, P → Bước 3: Đối chiếu điều kiện m!</small></div>
+          </div>
+          <div class="num-card" data-cat="timm" style="--accent: var(--gold);">
+            <div class="num-circle">5</div>
+            <div class="num-card-body">Điều kiện dấu của 2 nghiệm: <small>• Trái dấu: a·c &lt; 0 &nbsp;|&nbsp; • Cùng dương: Δ ≥ 0, S &gt; 0, P &gt; 0 &nbsp;|&nbsp; • Cùng âm: Δ ≥ 0, S &lt; 0, P &gt; 0</small></div>
+          </div>
+          <div class="num-card" data-cat="lappt" style="--accent: var(--pink);">
+            <div class="num-circle">6</div>
+            <div class="num-card-body">Tìm 2 số biết Tổng S và Tích P (điều kiện S² − 4P ≥ 0) <small>Hai số là nghiệm của phương trình: X² − SX + P = 0</small></div>
+          </div>
+        </div>
+
+        <div class="sec-footer">
+          <button class="btn-action" data-jump="dang1" type="button">← Dạng 1</button>
+          <button class="btn-action btn-done" data-done="dang2" type="button">Đánh dấu đã ôn</button>
+          <button class="btn-action btn-next" data-jump="meobay" type="button">Mẹo &amp; Bẫy →</button>
+        </div>
+      </section>
+
+      <!-- MẸO & BẪY -->
+      <section class="section-panel" id="panel-meobay" style="--accent: var(--pink);">
+        <div class="sec-head">
+          <div class="sec-badge" style="background: var(--pink);">LƯU Ý QUAN TRỌNG</div>
+          <h2>MẸO NHANH &amp; BẪY MẤT ĐIỂM</h2>
+          <p>Chạm để đánh dấu những lỗi bạn đã nhớ tránh</p>
+        </div>
+
+        <div class="card-stack" id="trapList"></div>
+
+        <div class="sec-footer">
+          <button class="btn-action" data-jump="dang2" type="button">← Dạng 2</button>
+          <button class="btn-action btn-done" data-done="meobay" type="button">Đánh dấu đã ôn</button>
+          <button class="btn-action btn-next" data-jump="baitap" type="button">Bài tập →</button>
+        </div>
+      </section>
+
+      <!-- BÀI TẬP & QUIZ -->
+      <section class="section-panel" id="panel-baitap" style="--accent: var(--peach);">
+        <div class="sec-head">
+          <div class="sec-badge" style="background: var(--peach);">THỰC HÀNH</div>
+          <h2>VÍ DỤ MẪU &amp; MINI-QUIZ</h2>
+          <p>Tự làm trước khi mở lời giải chi tiết</p>
+        </div>
+
+        <article class="example-box">
+          <div class="prompt-box"><span>BÀI 1:</span> Giải phương trình x² − 6x + 5 = 0 bằng cách nhẩm nghiệm.</div>
+          <button class="solution-toggle" type="button">Ẩn / Hiện lời giải</button>
+          <div class="solution-blocks">
+            <div class="sol-card"><div class="sol-tag c-gold">Phân tích</div>Có a = 1, b = −6, c = 5 → a + b + c = 1 + (−6) + 5 = 0.</div>
+            <div class="sol-card"><div class="sol-tag c-green">Kết luận</div>Vậy phương trình có 2 nghiệm x₁ = 1 và x₂ = c/a = 5.</div>
+          </div>
+        </article>
+
+        <article class="example-box">
+          <div class="prompt-box"><span>BÀI 2:</span> Cho x² − 2mx + m² − 1 = 0. Chứng minh PT luôn có 2 nghiệm phân biệt với mọi m.</div>
+          <button class="solution-toggle" type="button">Ẩn / Hiện lời giải</button>
+          <div class="solution-blocks">
+            <div class="sol-card"><div class="sol-tag c-blue">Tính Δ'</div>Có a = 1, b' = −m, c = m² − 1 → Δ' = (−m)² − 1·(m² − 1) = m² − m² + 1 = 1.</div>
+            <div class="sol-card"><div class="sol-tag c-green">Kết luận</div>Vì Δ' = 1 &gt; 0 với mọi m nên PT luôn có 2 nghiệm phân biệt với mọi m.</div>
+          </div>
+        </article>
+
+        <article class="example-box">
+          <div class="prompt-box"><span>BÀI 3:</span> Cho x² − 5x + 3 = 0 có 2 nghiệm x₁, x₂. Không giải PT, hãy tính A = x₁² + x₂².</div>
+          <button class="solution-toggle" type="button">Ẩn / Hiện lời giải</button>
+          <div class="solution-blocks">
+            <div class="sol-card"><div class="sol-tag c-gold">Kiểm tra &amp; Vi-ét</div>Δ = (−5)² − 4·1·3 = 13 &gt; 0 nên PT có 2 nghiệm. Theo Vi-ét: x₁ + x₂ = 5; x₁x₂ = 3.</div>
+            <div class="sol-card"><div class="sol-tag c-pink">Biến đổi</div>A = (x₁ + x₂)² − 2x₁x₂ = 5² − 2·3 = 25 − 6 = 19.</div>
+          </div>
+        </article>
+
+        <div class="quiz-box">
+          <h4>Mini-Quiz trắc nghiệm nhanh (3 câu)</h4>
+          <div class="quiz-q" data-answer="1">
+            <p>Câu 1: Phương trình 2x² − 7x + 3 = 0 có tổng 2 nghiệm là?</p>
+            <div class="quiz-opts">
+              <button class="quiz-opt" data-idx="0" type="button">−7/2</button>
+              <button class="quiz-opt" data-idx="1" type="button">7/2</button>
+              <button class="quiz-opt" data-idx="2" type="button">3/2</button>
+              <button class="quiz-opt" data-idx="3" type="button">−3/2</button>
+            </div>
+            <div class="quiz-msg"></div>
+          </div>
+          <div class="quiz-q" data-answer="2">
+            <p>Câu 2: Phương trình x² − 4x + 4 = 0 có bao nhiêu nghiệm?</p>
+            <div class="quiz-opts">
+              <button class="quiz-opt" data-idx="0" type="button">Vô nghiệm</button>
+              <button class="quiz-opt" data-idx="1" type="button">2 nghiệm phân biệt</button>
+              <button class="quiz-opt" data-idx="2" type="button">Nghiệm kép (x = 2)</button>
+              <button class="quiz-opt" data-idx="3" type="button">Vô số nghiệm</button>
+            </div>
+            <div class="quiz-msg"></div>
+          </div>
+          <div class="quiz-q" data-answer="0">
+            <p>Câu 3: Điều kiện để phương trình x² + 3x + c = 0 có 2 nghiệm trái dấu là?</p>
+            <div class="quiz-opts">
+              <button class="quiz-opt" data-idx="0" type="button">c &lt; 0</button>
+              <button class="quiz-opt" data-idx="1" type="button">c &gt; 0</button>
+              <button class="quiz-opt" data-idx="2" type="button">c = 0</button>
+              <button class="quiz-opt" data-idx="3" type="button">c ≥ 0</button>
+            </div>
+            <div class="quiz-msg"></div>
+          </div>
+        </div>
+
+        <div class="sec-footer">
+          <button class="btn-action" data-jump="meobay" type="button">← Mẹo &amp; Bẫy</button>
+          <button class="btn-action btn-done" data-done="baitap" type="button">Đánh dấu đã ôn</button>
+          <button class="btn-action" id="printBtn" type="button">In / Lưu PDF</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="cta-section">
+      <div class="coral-pill" style="background: var(--gold); color: var(--text-dark); margin-bottom:4px;">Xuân Hoà Website</div>
+      <div class="cta-card">
+        <div class="cta-avatar">XH</div>
+        <div>
+          <h4>Xuân Hoà Website · Hưng Thuận (9.15 - THCS Tân Bình)</h4>
+          <p>Hệ thống trang web bài giảng, ôn thi Toán · Tiếng Anh · Ngữ văn trực quan, dễ học, dễ nhớ</p>
+        </div>
+      </div>
+      <div class="cta-chips">
+        <span class="tag-chip c-blue">Kiến thức trọng tâm</span>
+        <span class="tag-chip c-green">Phương pháp làm bài</span>
+        <span class="tag-chip c-pink">Tài liệu ôn tập</span>
+      </div>
+      <div class="cta-slogan">TỰ TIN CHINH PHỤC CÁC KỲ THI!</div>
+      <div class="edu-logo">
+        <svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <rect width="36" height="36" rx="10" fill="#145341" stroke="#f4c542" stroke-width="2"/>
+          <path d="M8 12L16 24M16 12L8 24M20 12V24M20 18H27M27 12V24" stroke="#f4c542" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div>XUÂN HOÀ WEBSITE<small>KHƠI NGUỒN TRI THỨC</small></div>
+      </div>
+    </footer>
+  </div>
+
+  
+  <!-- Floating AI Study Assistant -->
+  <button class="ai-fab" id="aiFab" type="button" aria-label="Mở Trợ lý AI học tập">
+    <span>🤖</span><span>Hỏi AI · Xuân Hoà</span>
+  </button>
+
+  <section class="ai-drawer" id="aiDrawer" aria-label="Trợ lý học tập AI Xuân Hoà">
+    <div class="ai-head">
+      <div class="ai-head-left">
+        <div class="ai-dot">AI</div>
+        <div>
+          <h4>Trợ Lý Học Tập · Xuân Hoà AI</h4>
+          <small id="aiModeLabel">● Sẵn sàng (Chế độ nội tuyến)</small>
+        </div>
+      </div>
+      <div class="ai-head-btns">
+        <button class="ai-icon-btn" id="aiSettingsBtn" type="button" title="Cài đặt API tùy chọn">API</button>
+        <button class="ai-icon-btn" id="aiClearBtn" type="button" title="Xóa đoạn chat">Xóa</button>
+        <button class="ai-icon-btn" id="aiCloseBtn" type="button" title="Đóng">✕</button>
+      </div>
+    </div>
+
+    <div class="ai-settings" id="aiSettings">
+      <div>Tùy chọn nâng cao: Dán Gemini API key của bạn để hỏi mở rộng ngoài bài (để trống vẫn dùng trợ lý nội tuyến miễn phí).</div>
+      <div class="ai-settings-row">
+        <input type="password" id="aiKeyInput" placeholder="AIza..." />
+        <button class="ai-icon-btn" id="aiSaveKeyBtn" type="button" style="background:var(--gold);color:var(--text-dark);">Lưu</button>
+      </div>
+    </div>
+
+    <div class="ai-messages" id="aiMessages"></div>
+
+    <div class="ai-suggest">
+      <button class="ai-chip" data-q="Giải thích hệ thức Vi-ét" type="button">Giải thích Vi-ét</button>
+      <button class="ai-chip" data-q="Khi nào nên dùng Δ'?" type="button">Khi nào dùng Δ'?</button>
+      <button class="ai-chip" data-q="Giải 2x² - 7x + 3 = 0" type="button">Giải 2x²-7x+3=0</button>
+      <button class="ai-chip" data-q="Mẹo nhẩm nghiệm nhanh" type="button">Mẹo nhẩm nghiệm</button>
+      <button class="ai-chip" data-q="Cho 1 bài tự luyện" type="button">Cho 1 bài luyện tập</button>
+    </div>
+
+    <form class="ai-input-row" id="aiForm">
+      <input type="text" id="aiInput" placeholder="Nhập câu hỏi hoặc VD: giải x² - 5x + 6 = 0..." autocomplete="off" />
+      <button class="ai-send" type="submit">Gửi</button>
+    </form>
+  </section>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script>
+    const SECTIONS = ["congthuc", "dang1", "dang2", "meobay", "baitap"];
+    const TRAPS = [
+      { title: "Quên kiểm tra a ≠ 0", desc: "Với phương trình chứa tham số m (như mx² + 2x + 1 = 0), luôn phải xét m ≠ 0 khi đề yêu cầu là phương trình bậc hai." },
+      { title: "Dùng Vi-ét khi chưa xét Δ ≥ 0", desc: "Chưa chứng minh phương trình có nghiệm mà đã viết S = −b/a, P = c/a sẽ bị trừ điểm nặng hoặc loại nhầm giá trị m." },
+      { title: "Nhầm dấu công thức tổng S = −b/a", desc: "Đừng quên dấu trừ trước b! Ví dụ x² − 5x + 3 = 0 thì S = −(−5)/1 = +5, không phải −5." },
+      { title: "Quên đối chiếu điều kiện cuối bài", desc: "Giải ra m xong phải so sánh lại với điều kiện Δ ≥ 0 và điều kiện mẫu khác 0 (nếu có)." },
+      { title: "Nhầm Δ và Δ'", desc: "Δ dùng mẫu số 2a; Δ' = b'² − ac chỉ dùng mẫu số a (và nhớ b' = b/2)." }
+    ];
+
+    let state = { done: {}, traps: {} };
+    try {
+      const saved = JSON.parse(localStorage.getItem("xh_toan9_viet") || "{}");
+      if (saved.done) state.done = saved.done;
+      if (saved.traps) state.traps = saved.traps;
+    } catch (_) {}
+
+    function saveState() {
+      try { localStorage.setItem("xh_toan9_viet", JSON.stringify(state)); } catch (_) {}
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove("show"), 2000);
+    }
+
+    function switchTab(id) {
+      document.querySelectorAll(".nav-pill").forEach(b => b.classList.toggle("active", b.dataset.tab === id));
+      document.querySelectorAll(".section-panel").forEach(p => p.classList.toggle("active", p.id === `panel-${id}`));
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function updateProgress() {
+      const count = SECTIONS.filter(k => state.done[k]).length;
+      const pct = Math.round((count / SECTIONS.length) * 100);
+      document.getElementById("progressFill").style.width = `${pct}%`;
+      document.getElementById("progressLabel").textContent = `${pct}% đã ôn (${count}/${SECTIONS.length})`;
+      document.querySelectorAll(".btn-done").forEach(btn => {
+        const isDone = !!state.done[btn.dataset.done];
+        btn.classList.toggle("done", isDone);
+        btn.textContent = isDone ? "✓ Đã ôn xong" : "Đánh dấu đã ôn";
+      });
+    }
+
+    function renderTraps() {
+      const wrap = document.getElementById("trapList");
+      wrap.innerHTML = TRAPS.map((t, i) => `
+        <div class="trap-item ${state.traps[i] ? "checked" : ""}" data-trap="${i}">
+          <span class="tick-btn">✓</span>
+          <div style="font-size:0.9rem;">
+            <strong>${t.title}</strong>
+            <div style="font-size:0.83rem;color:var(--text-muted);margin-top:3px;">${t.desc}</div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function fmtNum(n) {
+      return Number.isInteger(n) ? String(n) : n.toFixed(3).replace(/\.?0+$/, "");
+    }
+
+    function solveQuad() {
+      const a = parseFloat(document.getElementById("inpA").value);
+      const b = parseFloat(document.getElementById("inpB").value);
+      const c = parseFloat(document.getElementById("inpC").value);
+      const out = document.getElementById("calcOutput");
+
+      if ([a, b, c].some(v => Number.isNaN(v))) {
+        out.textContent = "Hãy nhập đủ 3 hệ số a, b, c.";
+        return;
+      }
+      if (a === 0) {
+        if (b === 0) {
+          out.innerHTML = c === 0 ? "Phương trình <strong>vô số nghiệm</strong>." : "Phương trình <strong>vô nghiệm</strong>.";
+        } else {
+          out.innerHTML = `Vì a = 0 nên đây là phương trình bậc nhất.<br>Nghiệm duy nhất: <strong>x = ${fmtNum(-c / b)}</strong>`;
+        }
+        return;
+      }
+
+      const d = b * b - 4 * a * c;
+      let html = `<div>• <strong>Δ = b² − 4ac</strong> = (${fmtNum(b)})² − 4·(${fmtNum(a)})·(${fmtNum(c)}) = <strong>${fmtNum(d)}</strong></div>`;
+      if (d > 0) {
+        const s = Math.sqrt(d);
+        const x1 = (-b + s) / (2 * a);
+        const x2 = (-b - s) / (2 * a);
+        html += `<div>• Vì Δ &gt; 0 → PT có <strong>2 nghiệm phân biệt</strong>: <strong>x₁ = ${fmtNum(x1)}</strong> ; <strong>x₂ = ${fmtNum(x2)}</strong></div>`;
+        html += `<div style="color:var(--gold);">• Vi-ét kiểm tra: x₁ + x₂ = ${fmtNum(-b / a)} | x₁·x₂ = ${fmtNum(c / a)}</div>`;
+      } else if (d === 0) {
+        const x = -b / (2 * a);
+        html += `<div>• Vì Δ = 0 → PT có <strong>nghiệm kép</strong>: <strong>x₁ = x₂ = ${fmtNum(x)}</strong></div>`;
+      } else {
+        html += `<div>• Vì Δ &lt; 0 → PT <strong>vô nghiệm</strong> trên ℝ.</div>`;
+      }
+      out.innerHTML = html;
+    }
+
+    document.getElementById("goHomeBtn").addEventListener("click", () => switchTab("overview"));
+    document.querySelectorAll(".nav-pill").forEach(b => b.addEventListener("click", () => switchTab(b.dataset.tab)));
+    document.querySelectorAll("[data-jump]").forEach(el => el.addEventListener("click", () => switchTab(el.dataset.jump)));
+
+    document.querySelectorAll(".sub-tab[data-fm]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const k = btn.dataset.fm;
+        document.querySelectorAll(".sub-tab[data-fm]").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        ["delta", "deltap", "viet"].forEach(id => {
+          document.getElementById(`fm-${id}`).style.display = id === k ? "block" : "none";
+        });
+      });
+    });
+
+    document.querySelectorAll(".flow-box-header").forEach(h => {
+      h.addEventListener("click", () => h.parentElement.classList.toggle("open"));
+    });
+
+    ["inpA", "inpB", "inpC"].forEach(id => {
+      document.getElementById(id).addEventListener("input", solveQuad);
+    });
+
+    document.querySelectorAll(".legend-chip").forEach(chip => {
+      chip.addEventListener("click", () => {
+        const cat = chip.dataset.cat;
+        document.querySelectorAll("#vietCards .num-card").forEach(card => {
+          if (cat === "all") {
+            card.classList.remove("highlighted", "muted");
+          } else {
+            card.classList.toggle("highlighted", card.dataset.cat === cat);
+            card.classList.toggle("muted", card.dataset.cat !== cat);
+          }
+        });
+      });
+    });
+
+    document.getElementById("trapList").addEventListener("click", e => {
+      const item = e.target.closest(".trap-item");
+      if (!item) return;
+      const idx = item.dataset.trap;
+      state.traps[idx] = !state.traps[idx];
+      saveState();
+      renderTraps();
+    });
+
+    document.querySelectorAll(".solution-toggle").forEach(btn => {
+      btn.addEventListener("click", () => btn.nextElementSibling.classList.toggle("hidden"));
+    });
+
+    document.querySelectorAll(".quiz-q").forEach(q => {
+      const ans = q.dataset.answer;
+      const msg = q.querySelector(".quiz-msg");
+      q.querySelectorAll(".quiz-opt").forEach(opt => {
+        opt.addEventListener("click", () => {
+          q.querySelectorAll(".quiz-opt").forEach(o => o.classList.remove("correct", "wrong"));
+          if (opt.dataset.idx === ans) {
+            opt.classList.add("correct");
+            msg.textContent = "Chính xác! Rất tốt.";
+          } else {
+            opt.classList.add("wrong");
+            msg.textContent = "Chưa đúng, thử xem lại công thức nhé!";
+          }
+        });
+      });
+    });
+
+    document.querySelectorAll(".btn-done").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const k = btn.dataset.done;
+        state.done[k] = !state.done[k];
+        saveState();
+        updateProgress();
+        showToast(state.done[k] ? "Đã đánh dấu hoàn thành phần này!" : "Đã bỏ đánh dấu.");
+      });
+    });
+
+    document.getElementById("printBtn").addEventListener("click", () => window.print());
+
+    solveQuad();
+    renderTraps();
+    updateProgress();
+
+    // === Trợ Lý Học Tập AI · Xuân Hoà ===
+    const AI_DEFAULT_MSG = "Chào bạn! Mình là **Trợ lý AI của Xuân Hoà Website**.\nBạn có thể hỏi công thức Δ, Δ', Vi-ét, lỗi hay mắc, hoặc gõ thẳng phương trình như: \"giải 2x^2 - 7x + 3 = 0\" để mình giải từng bước nhé!";
+    let aiState = { history: [], apiKey: "" };
+    try {
+      const savedAi = JSON.parse(localStorage.getItem("xh_toan9_ai") || "{}");
+      if (Array.isArray(savedAi.history)) aiState.history = savedAi.history;
+      if (savedAi.apiKey) aiState.apiKey = savedAi.apiKey;
+    } catch (_) {}
+
+    function saveAiState() {
+      try { localStorage.setItem("xh_toan9_ai", JSON.stringify(aiState)); } catch (_) {}
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+
+    function formatBotText(text) {
+      return escapeHtml(text).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+    }
+
+    function renderAiMessages() {
+      const box = document.getElementById("aiMessages");
+      const list = aiState.history.length ? aiState.history : [{ role: "bot", text: AI_DEFAULT_MSG }];
+      box.innerHTML = list.map(m =>
+        `<div class="ai-msg ${m.role}">${m.role === "bot" ? formatBotText(m.text) : escapeHtml(m.text)}</div>`
+      ).join("");
+      box.scrollTop = box.scrollHeight;
+      document.getElementById("aiModeLabel").textContent = aiState.apiKey
+        ? "● Đã gắn Gemini API (kèm dự phòng nội tuyến)"
+        : "● Sẵn sàng (Chế độ nội tuyến)";
+    }
+
+    function parseAndSolveEquation(raw) {
+      const cleaned = raw.toLowerCase()
+        .replace(/²/g, "^2")
+        .replace(/−|–/g, "-")
+        .replace(/\s+/g, "");
+      const m = cleaned.match(/([+-]?\d*\.?\d*)x\^2([+-]\d*\.?\d*)x([+-]\d+\.?\d*)=0/);
+      if (!m) return null;
+      const toNum = (str, def) => {
+        if (str === "" || str === "+") return def;
+        if (str === "-") return -def;
+        return parseFloat(str);
+      };
+      const a = toNum(m[1], 1);
+      const b = toNum(m[2], 1);
+      const c = parseFloat(m[3]);
+      if ([a, b, c].some(Number.isNaN) || a === 0) return null;
+
+      const d = b * b - 4 * a * c;
+      let res = `Mình giải từng bước phương trình **${fmtNum(a)}x² ${b >= 0 ? "+" : ""}${fmtNum(b)}x ${c >= 0 ? "+" : ""}${fmtNum(c)} = 0**:\n`;
+      res += `1) Xác định: a = ${fmtNum(a)}, b = ${fmtNum(b)}, c = ${fmtNum(c)}\n`;
+      res += `2) Tính Δ = b² - 4ac = (${fmtNum(b)})² - 4·(${fmtNum(a)})·(${fmtNum(c)}) = **${fmtNum(d)}**\n`;
+      if (d > 0) {
+        const s = Math.sqrt(d);
+        const x1 = (-b + s) / (2 * a);
+        const x2 = (-b - s) / (2 * a);
+        res += `3) Vì Δ > 0 → PT có 2 nghiệm phân biệt:\n   • x₁ = **${fmtNum(x1)}**\n   • x₂ = **${fmtNum(x2)}**\n`;
+        res += `4) Thử lại Vi-ét: x₁ + x₂ = ${fmtNum(-b / a)}, x₁·x₂ = ${fmtNum(c / a)}.`;
+      } else if (d === 0) {
+        res += `3) Vì Δ = 0 → PT có nghiệm kép: **x₁ = x₂ = ${fmtNum(-b / (2 * a))}**.`;
+      } else {
+        res += `3) Vì Δ < 0 → PT **vô nghiệm** trên ℝ.`;
+      }
+      return res;
+    }
+
+    function offlineAiReply(q) {
+      const solved = parseAndSolveEquation(q);
+      if (solved) return solved;
+
+      const t = q.toLowerCase();
+      if (t.includes("vi-ét") || t.includes("viet") || t.includes("tổng") || t.includes("tích")) {
+        return "**Hệ thức Vi-ét** (chỉ dùng khi **a ≠ 0** và **Δ ≥ 0**):\n• Tổng: **S = x₁ + x₂ = -b/a**\n• Tích: **P = x₁·x₂ = c/a**\nMẹo: Đừng quên chứng minh Δ ≥ 0 trước khi viết Vi-ét nhé!";
+      }
+      if (t.includes("Δ'") || t.includes("delta'") || t.includes("thu gọn") || t.includes("chẵn")) {
+        return "Dùng **công thức thu gọn Δ'** khi hệ số **b là số chẵn** (chia hết cho 2):\n• Đặt **b' = b / 2**\n• **Δ' = b'² - ac**\n• Nếu Δ' > 0: x₁,₂ = (-b' ± √Δ') / **a** (nhớ mẫu chỉ là **a**, không phải 2a).";
+      }
+      if (t.includes("delta") || t.includes("Δ")) {
+        return "Công thức **biệt thức Δ**:\n• **Δ = b² - 4ac**\n• Δ > 0: 2 nghiệm phân biệt (-b ± √Δ) / 2a\n• Δ = 0: nghiệm kép -b / 2a\n• Δ < 0: vô nghiệm trên ℝ.";
+      }
+      if (t.includes("nhẩm") || t.includes("mẹo")) {
+        return "**2 mẹo nhẩm nghiệm siêu nhanh:**\n1) Nếu **a + b + c = 0** → x₁ = **1**, x₂ = **c/a**\n2) Nếu **a - b + c = 0** → x₁ = **-1**, x₂ = **-c/a**\nHãy kiểm tra mẹo này trước khi bấm Δ để tiết kiệm thời gian!";
+      }
+      if (t.includes("lỗi") || t.includes("bẫy") || t.includes("sai")) {
+        return "**5 bẫy mất điểm hay gặp:**\n1) Quên xét **a ≠ 0** với PT chứa tham số m\n2) Dùng Vi-ét khi chưa chứng minh **Δ ≥ 0**\n3) Nhầm dấu **S = -b/a**\n4) Quên đối chiếu điều kiện m cuối bài\n5) Nhầm mẫu số giữa Δ (2a) và Δ' (a).";
+      }
+      if (t.includes("luyện") || t.includes("bài tập") || t.includes("ví dụ")) {
+        const samples = [
+          "Đề tự luyện: Giải **x² - 8x + 15 = 0** và tính x₁² + x₂².\nGợi ý: Bạn có thể gõ \"giải x^2 - 8x + 15 = 0\" để kiểm tra đáp án ngay!",
+          "Đề tự luyện: Không giải PT **x² - 3x - 4 = 0**, hãy nhẩm nghiệm nhanh theo a - b + c = 0 rồi kiểm tra bằng Vi-ét.",
+          "Đề tự luyện: Tìm m để PT **x² - 2x + m = 0** có 2 nghiệm trái dấu (gợi ý: nhớ điều kiện a·c < 0)."
+        ];
+        return samples[Math.floor(Math.random() * samples.length)];
+      }
+      if (t.includes("đối xứng") || t.includes("x1^2") || t.includes("x₁²")) {
+        return "Biến đổi đối xứng thường gặp:\n• **x₁² + x₂² = S² - 2P**\n• **1/x₁ + 1/x₂ = S / P** (ĐK: P ≠ 0)\n• **|x₁ - x₂| = √(S² - 4P)**";
+      }
+      return "Mình có thể hỗ trợ ngay các câu hỏi về **Δ, Δ', Vi-ét, nhẩm nghiệm, bẫy mất điểm**, hoặc bạn hãy nhập phương trình dạng **\"giải ax^2 + bx + c = 0\"** (VD: giải x^2 - 5x + 6 = 0) để mình giải chi tiết từng bước!";
+    }
+
+    async function askAi(question) {
+      const q = question.trim();
+      if (!q) return;
+      aiState.history.push({ role: "user", text: q });
+      renderAiMessages();
+
+      let reply = null;
+      if (aiState.apiKey) {
+        try {
+          const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(aiState.apiKey)}`;
+          const res = await fetch(url, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              contents: [{
+                parts: [{
+                  text: `Bạn là Trợ lý Học tập Xuân Hoà AI, chuyên dạy Toán 9 (Phương trình bậc hai & Hệ thức Vi-ét) bằng tiếng Việt ngắn gọn, rõ ràng, khích lệ học sinh. Câu hỏi: ${q}`
+                }]
+              }]
+            })
+          });
+          if (res.ok) {
+            const data = await res.json();
+            reply = data?.candidates?.[0]?.content?.parts?.[0]?.text || null;
+          }
+        } catch (_) {
+          reply = null;
+        }
+      }
+
+      if (!reply) reply = offlineAiReply(q);
+      aiState.history.push({ role: "bot", text: reply });
+      saveAiState();
+      renderAiMessages();
+    }
+
+    document.getElementById("aiFab").addEventListener("click", () => {
+      document.getElementById("aiDrawer").classList.toggle("open");
+    });
+    document.getElementById("aiCloseBtn").addEventListener("click", () => {
+      document.getElementById("aiDrawer").classList.remove("open");
+    });
+    document.getElementById("aiSettingsBtn").addEventListener("click", () => {
+      const panel = document.getElementById("aiSettings");
+      panel.classList.toggle("open");
+      document.getElementById("aiKeyInput").value = aiState.apiKey || "";
+    });
+    document.getElementById("aiSaveKeyBtn").addEventListener("click", () => {
+      aiState.apiKey = document.getElementById("aiKeyInput").value.trim();
+      saveAiState();
+      renderAiMessages();
+      document.getElementById("aiSettings").classList.remove("open");
+      showToast(aiState.apiKey ? "Đã lưu Gemini API key." : "Đã chuyển về chế độ nội tuyến.");
+    });
+    document.getElementById("aiClearBtn").addEventListener("click", () => {
+      aiState.history = [];
+      saveAiState();
+      renderAiMessages();
+      showToast("Đã làm mới cuộc trò chuyện AI.");
+    });
+    document.querySelectorAll(".ai-chip").forEach(chip => {
+      chip.addEventListener("click", () => askAi(chip.dataset.q));
+    });
+    document.getElementById("aiForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const inp = document.getElementById("aiInput");
+      const val = inp.value;
+      inp.value = "";
+      askAi(val);
+    });
+
+    renderAiMessages();
+  </script>
+</body>
+</html>
