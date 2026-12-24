@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chống Đào Lửa - Cẩm Nang & Kiểm Tra Lừa Đảo Nhanh</title>
+  <meta name="description" content="Công cụ cộng đồng giúp kiểm tra nhanh tin nhắn, đường link, số điện thoại nghi ngờ lừa đảo và luyện phản xạ phòng tránh.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: linear-gradient(180deg, #f8fafc 0%, #e2e8f0 100%);
+      min-height: 100vh;
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(8px);
+    }
+    .fade-in {
+      animation: fadeIn 0.25s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="text-slate-800 antialiased pb-14">
+
+  <!-- Hero Header -->
+  <header class="bg-gradient-to-br from-slate-900 via-slate-800 to-emerald-950 text-white shadow-lg">
+    <div class="max-w-5xl mx-auto px-4 py-6 sm:py-7">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="flex items-center gap-3.5 min-w-0">
+          <div class="w-12 h-12 rounded-2xl bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center shrink-0">
+            <i data-lucide="shield-check" class="w-7 h-7 text-emerald-400"></i>
+          </div>
+          <div class="min-w-0">
+            <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight leading-tight">Chống Đào Lửa</h1>
+            <p class="text-xs sm:text-sm text-slate-300 mt-0.5">Kiểm tra nhanh tin nhắn, link, SĐT &amp; luyện phản xạ phòng tránh lừa đảo</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 self-start sm:self-center">
+          <span class="inline-flex items-center gap-1.5 text-xs font-semibold bg-white/10 border border-white/15 px-3 py-1.5 rounded-full">
+            <span class="w-2 h-2 rounded-full bg-red-400"></span>
+            <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            <span class="ml-0.5">Miễn phí · Không lưu dữ liệu cá nhân</span>
+          </span>
+        </div>
+      </div>
+
+      <!-- 5 KHÔNG Strip -->
+      <div class="mt-4 pt-4 border-t border-white/10 flex flex-wrap gap-2 text-[11px] sm:text-xs font-medium text-emerald-100">
+        <span class="px-2.5 py-1 rounded-lg bg-white/10">1. Không bấm link lạ</span>
+        <span class="px-2.5 py-1 rounded-lg bg-white/10">2. Không đọc OTP</span>
+        <span class="px-2.5 py-1 rounded-lg bg-white/10">3. Không cài file .apk</span>
+        <span class="px-2.5 py-1 rounded-lg bg-white/10">4. Không gửi ảnh CCCD</span>
+        <span class="px-2.5 py-1 rounded-lg bg-white/10">5. Không chuyển tiền trước</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="max-w-5xl mx-auto px-4 mt-5 space-y-5">
+
+    <!-- Navigation Tabs -->
+    <nav class="glass-card rounded-2xl p-1.5 shadow-sm border border-slate-200 grid grid-cols-2 sm:grid-cols-4 gap-1.5">
+      <button type="button" data-tab="scanner" class="tab-btn flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-slate-900 text-white shadow-sm">
+        <i data-lucide="scan-search" class="w-4 h-4 shrink-0"></i>
+        <span>Quét nhanh</span>
+      </button>
+      <button type="button" data-tab="quiz" class="tab-btn flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:bg-slate-100">
+        <i data-lucide="brain" class="w-4 h-4 shrink-0"></i>
+        <span>Trắc nghiệm 30s</span>
+      </button>
+      <button type="button" data-tab="guide" class="tab-btn flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:bg-slate-100">
+        <i data-lucide="book-open-check" class="w-4 h-4 shrink-0"></i>
+        <span>Cẩm nang</span>
+      </button>
+      <button type="button" data-tab="portals" class="tab-btn flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:bg-slate-100">
+        <i data-lucide="globe-lock" class="w-4 h-4 shrink-0"></i>
+        <span>Tra cứu (<span id="history-count">0</span>)</span>
+      </button>
+    </nav>
+
+    <!-- TAB 1: SCANNER -->
+    <section id="tab-scanner" class="space-y-5">
+      <div class="glass-card rounded-2xl p-4 sm:p-6 shadow-sm border border-slate-200">
+        <label for="scam-input" class="block text-sm sm:text-base font-bold text-slate-800 mb-2">
+          Dán tin nhắn, bình luận Facebook, đường link hoặc số điện thoại cần kiểm tra
+        </label>
+        <p class="text-xs text-slate-500 mb-3">Hệ thống tự động phân tích ngay khi bạn dán nội dung (hoặc bấm nút <strong>Phân tích ngay</strong> bên dưới).</p>
+        <textarea
+          id="scam-input"
+          rows="4"
+          placeholder="Ví dụ: Shop tặng xe đạp miễn phí, bạn chỉ cần chuyển trước tiền ship và gửi ảnh CCCD..."
+          class="w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-3 text-sm sm:text-base text-slate-800 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-slate-900 focus:border-slate-900 transition"
+        ></textarea>
+
+        <div class="mt-3 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap gap-2">
+            <button type="button" id="btn-paste" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+              <i data-lucide="clipboard-paste" class="w-4 h-4"></i>
+              Dán nhanh
+            </button>
+            <button type="button" id="btn-clear" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+              <i data-lucide="x" class="w-4 h-4"></i>
+              Xóa
+            </button>
+          </div>
+          <button type="button" id="btn-analyze" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 text-sm font-bold px-6 py-2.5 rounded-xl bg-slate-900 text-white hover:bg-slate-800 active:scale-[0.99] transition shadow-sm">
+            <i data-lucide="shield-alert" class="w-4 h-4"></i>
+            Phân tích ngay
+          </button>
+        </div>
+
+        <div class="mt-4 pt-4 border-t border-slate-100">
+          <p class="text-xs font-semibold text-slate-500 uppercase tracking-wide mb-2">Bấm thử các tình huống phổ biến:</p>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" data-sample="gift" class="sample-btn text-xs font-semibold px-3 py-1.5 rounded-full bg-red-50 text-red-700 border border-red-200 hover:bg-red-100 transition">
+              Tặng xe đạp miễn phí đòi ship/CCCD
+            </button>
+            <button type="button" data-sample="police" class="sample-btn text-xs font-semibold px-3 py-1.5 rounded-full bg-red-50 text-red-700 border border-red-200 hover:bg-red-100 transition">
+              Giả danh Công an / Lấy lại tiền
+            </button>
+            <button type="button" data-sample="lucky" class="sample-btn text-xs font-semibold px-3 py-1.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 transition">
+              Gom đơn hoàn tiền / Lucky Shop
+            </button>
+            <button type="button" data-sample="link" class="sample-btn text-xs font-semibold px-3 py-1.5 rounded-full bg-red-50 text-red-700 border border-red-200 hover:bg-red-100 transition">
+              Link lạ &amp; file .apk
+            </button>
+            <button type="button" data-sample="safe" class="sample-btn text-xs font-semibold px-3 py-1.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 transition">
+              Tin nhắn bình thường
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Result Container -->
+      <div id="result-container" class="hidden fade-in space-y-4">
+        <div id="result-card" class="rounded-2xl p-5 sm:p-6 border-2 shadow-sm">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex items-start gap-3.5">
+              <div id="result-icon-wrap" class="w-12 h-12 rounded-2xl flex items-center justify-center shrink-0">
+                <i id="result-icon" data-lucide="shield-alert" class="w-7 h-7"></i>
+              </div>
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <span id="result-badge" class="text-xs font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full"></span>
+                  <span id="result-score-label" class="text-xs font-semibold text-slate-600"></span>
+                </div>
+                <h2 id="result-title" class="text-lg sm:text-xl font-bold mt-1.5"></h2>
+                <p id="result-subtitle" class="text-sm mt-0.5 text-slate-700"></p>
+              </div>
+            </div>
+            <button type="button" id="btn-copy-warning" class="shrink-0 inline-flex items-center justify-center gap-1.5 text-xs font-semibold px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 text-slate-800 hover:bg-slate-50 transition shadow-sm">
+              <i data-lucide="copy" class="w-4 h-4"></i>
+              Sao chép cảnh báo
+            </button>
+          </div>
+
+          <div class="mt-5">
+            <div class="flex justify-between text-xs font-medium text-slate-600 mb-1.5">
+              <span>Xanh (Thấp)</span>
+              <span>Vàng (Cần xác minh)</span>
+              <span>Đỏ (Nguy cơ cao)</span>
+            </div>
+            <div class="h-3 rounded-full bg-slate-200 overflow-hidden">
+              <div id="result-meter" class="h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="glass-card rounded-2xl p-5 border border-slate-200 shadow-sm">
+            <h3 class="text-sm font-bold text-slate-900 flex items-center gap-2 mb-3">
+              <i data-lucide="list-checks" class="w-4 h-4 text-slate-700"></i>
+              Dấu hiệu phát hiện được
+            </h3>
+            <ul id="signals-list" class="space-y-2.5 text-sm"></ul>
+          </div>
+
+          <div class="glass-card rounded-2xl p-5 border border-slate-200 shadow-sm">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <h3 class="text-sm font-bold text-slate-900 flex items-center gap-2">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-slate-700"></i>
+                Việc cần làm ngay
+              </h3>
+              <select id="action-mode" class="text-xs font-medium rounded-lg border border-slate-300 bg-slate-50 px-2 py-1 text-slate-700 focus:outline-none focus:ring-2 focus:ring-slate-900">
+                <option value="prevent">Chưa chuyển tiền</option>
+                <option value="incident">Đã lỡ chuyển tiền / cài app</option>
+              </select>
+            </div>
+            <ul id="actions-list" class="space-y-2.5 text-sm"></ul>
+          </div>
+        </div>
+
+        <div id="urls-box" class="hidden glass-card rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm">
+          <h3 class="text-sm font-bold text-slate-900 flex items-center gap-2 mb-2.5">
+            <i data-lucide="link-2" class="w-4 h-4 text-slate-700"></i>
+            Đường link phát hiện / liên kết tra cứu nhanh
+          </h3>
+          <div id="urls-list" class="space-y-2"></div>
+        </div>
+      </div>
+
+      <!-- Honest Reminder Banner -->
+      <div class="rounded-2xl p-4 bg-slate-100 border border-slate-200 text-xs sm:text-sm text-slate-600 flex items-start gap-2.5">
+        <i data-lucide="info" class="w-4 h-4 mt-0.5 shrink-0 text-slate-500"></i>
+        <p><strong>Lưu ý minh bạch:</strong> Công cụ quét nội dung ngay trên máy để bảo vệ quyền riêng tư. Với số điện thoại hoặc số tài khoản lạ, hãy bấm sang tab <strong>Tra cứu</strong> để kiểm tra thêm trên các hệ thống dữ liệu trực tuyến chính thức tại Việt Nam.</p>
+      </div>
+    </section>
+
+    <!-- TAB 2: 30S REFLEX QUIZ -->
+    <section id="tab-quiz" class="hidden space-y-4">
+      <div class="glass-card rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-slate-100">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900">Trắc nghiệm phản xạ chống đào lửa (6 tình huống)</h2>
+            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Chọn nhanh cách xử lý đúng nhất để rèn thói quen cảnh giác cho cả nhà.</p>
+          </div>
+          <span id="quiz-progress" class="text-xs font-bold px-3 py-1.5 rounded-full bg-slate-900 text-white self-start sm:self-center">Câu 1 / 6</span>
+        </div>
+
+        <div id="quiz-body" class="mt-5"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: GUIDE -->
+    <section id="tab-guide" class="hidden space-y-4">
+      <div class="glass-card rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200">
+        <h2 class="text-lg font-bold text-slate-900">5 nhóm thủ đoạn lừa đảo trực tuyến trọng tâm</h2>
+        <p class="text-sm text-slate-600 mt-1">Tổng hợp theo cảnh báo của Bộ Công an (25 kịch bản năm 2026) và các chiêu trò phổ biến ngoài thực tế.</p>
+        <div class="mt-4 space-y-3" id="guide-list"></div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="rounded-2xl p-5 bg-amber-50 border border-amber-200 text-amber-950 shadow-sm">
+          <h3 class="text-sm font-bold flex items-center gap-2">
+            <i data-lucide="alert-triangle" class="w-4 h-4 text-amber-600"></i>
+            Bẫy "Công an mạng" &amp; "Tích xanh giả"
+          </h3>
+          <p class="text-sm mt-1.5 leading-relaxed">
+            Kẻ xấu có thể dùng hình ảnh quân phục hoặc mua/chiếm tài khoản có <strong>tích xanh</strong> để tạo lòng tin. Hãy nhớ: cơ quan Công an không làm việc, không yêu cầu chuyển tiền, đọc OTP, cài app lạ hay thu phí <em>"lấy lại tiền bị lừa"</em> qua Facebook/Zalo.
+          </p>
+        </div>
+
+        <div class="rounded-2xl p-5 bg-red-50 border border-red-200 text-red-950 shadow-sm">
+          <h3 class="text-sm font-bold flex items-center gap-2">
+            <i data-lucide="gift" class="w-4 h-4 text-red-600"></i>
+            Bẫy "Tặng quà miễn phí" đòi ship &amp; CCCD
+          </h3>
+          <p class="text-sm mt-1.5 leading-relaxed">
+            Các shop nhắn tin tặng xe đạp, điện thoại, quà giá trị cao nhưng bắt <strong>chuyển trước tiền ship</strong> hoặc <strong>gửi ảnh CCCD, địa chỉ, SĐT</strong> đều có nguy cơ cao lừa tiền và đánh cắp giấy tờ tùy thân. Cứ chặn thẳng tay!
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: OFFICIAL PORTALS & HISTORY -->
+    <section id="tab-portals" class="hidden space-y-4">
+      <div class="glass-card rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200">
+        <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+          <i data-lucide="external-link" class="w-5 h-5 text-emerald-600"></i>
+          Tra cứu dữ liệu trực tuyến chính thức tại Việt Nam
+        </h2>
+        <p class="text-xs sm:text-sm text-slate-600 mt-1 mb-4">Dùng các kênh dưới đây khi cần kiểm tra số điện thoại, số tài khoản, tên miền hoặc cài ứng dụng chặn cuộc gọi lừa đảo.</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <a href="https://chongluadao.vn/analyze" target="_blank" rel="noopener noreferrer" class="group rounded-xl border border-slate-200 p-4 hover:border-slate-900 hover:bg-slate-50 transition">
+            <div class="font-bold text-sm sm:text-base text-slate-900 group-hover:underline">Chống Lừa Đảo (chongluadao.vn)</div>
+            <div class="text-xs text-slate-500 mt-1">Kiểm tra &amp; báo cáo đường link, số điện thoại, số tài khoản nghi ngờ.</div>
+          </a>
+          <a href="https://tinnhiemmang.vn/website-lua-dao" target="_blank" rel="noopener noreferrer" class="group rounded-xl border border-slate-200 p-4 hover:border-slate-900 hover:bg-slate-50 transition">
+            <div class="font-bold text-sm sm:text-base text-slate-900 group-hover:underline">Tín Nhiệm Mạng (tinnhiemmang.vn)</div>
+            <div class="text-xs text-slate-500 mt-1">Tra cứu danh sách tên miền và website độc hại, giả mạo.</div>
+          </a>
+          <a href="https://ntrust.vn/" target="_blank" rel="noopener noreferrer" class="group rounded-xl border border-slate-200 p-4 hover:border-slate-900 hover:bg-slate-50 transition">
+            <div class="font-bold text-sm sm:text-base text-slate-900 group-hover:underline">Ứng dụng nTrust (Hiệp hội ANM QG)</div>
+            <div class="text-xs text-slate-500 mt-1">Chặn cuộc gọi rác/lừa đảo, quét mã QR, số tài khoản và app chứa mã độc.</div>
+          </a>
+          <a href="https://bocongan.gov.vn/bai-viet/nang-cao-canh-giac-truoc-25-kich-ban-lua-dao-tren-khong-gian-mang-nam-2026-1788865614" target="_blank" rel="noopener noreferrer" class="group rounded-xl border border-slate-200 p-4 hover:border-slate-900 hover:bg-slate-50 transition">
+            <div class="font-bold text-sm sm:text-base text-slate-900 group-hover:underline">Cổng thông tin Bộ Công an</div>
+            <div class="text-xs text-slate-500 mt-1">Cập nhật cảnh báo chính thức 25 kịch bản lừa đảo trực tuyến năm 2026.</div>
+          </a>
+        </div>
+      </div>
+
+      <div class="glass-card rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200">
+        <div class="flex items-center justify-between gap-2 mb-4">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold text-slate-900">Lịch sử kiểm tra trên máy của bạn</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Chỉ lưu riêng trên trình duyệt của bạn, không ai khác xem được.</p>
+          </div>
+          <button type="button" id="btn-clear-history" class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-2 rounded-lg bg-slate-100 text-slate-700 hover:bg-red-50 hover:text-red-700 transition">
+            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+            Xóa hết
+          </button>
+        </div>
+        <div id="history-list" class="space-y-2.5"></div>
+      </div>
+    </section>
+
+    <footer class="text-center text-xs text-slate-500 pt-2 px-2 space-y-1">
+      <p>Công cụ hỗ trợ nhận diện nhanh cho cộng đồng — không thay thế xác minh của cơ quan chức năng.</p>
+      <p>Thực hiện bởi <strong class="text-slate-700">Xuân Hoà xe đầu kéo</strong></p>
+    </footer>
+  </main>
+
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-xl shadow-lg opacity-0 pointer-events-none transition-opacity duration-200 z-50"></div>
+
+  <script>
+    const SCAM_GROUPS = [
+      {
+        id: 'gov',
+        title: '1. Mạo danh cơ quan, tổ chức',
+        color: 'bg-red-50 border-red-200 text-red-900',
+        desc: 'Giả danh Công an, Viện kiểm sát, Tòa án, ngân hàng, điện lực, BHXH hoặc fanpage tích xanh giả để dọa vi phạm, yêu cầu xác minh thông tin, cung cấp OTP hoặc chuyển tiền.',
+        patterns: [
+          { re: /công an|cảnh sát|viện kiểm sát|tòa án|bộ tài chính|bảo hiểm xã hội|bhxh|cơ quan chức năng|công dân số/i, pts: 20, label: 'Đề cập cơ quan chức năng / nhà nước (cần kiểm chứng danh tính)' },
+          { re: /lấy lại tiền|hỗ trợ thu hồi|thu hồi vốn|hoàn tiền bị lừa|phá án online/i, pts: 45, label: 'Hứa hẹn "lấy lại tiền bị lừa" online (dấu hiệu lừa đảo rất điển hình)' },
+          { re: /lệnh bắt|khởi tố|liên quan vụ án|rửa tiền|tạm giữ tài khoản|phong tỏa tài khoản|xử lý vi phạm|phạt nguội|nợ cước/i, pts: 35, label: 'Gây áp lực tâm lý, đe dọa vi phạm pháp luật hoặc khóa tài khoản' },
+          { re: /tích xanh|dịch vụ tích xanh|lên tích xanh|cấp tick xanh|ghép đôi tìm hậu phương/i, pts: 30, label: 'Liên quan chiêu trò tích xanh Facebook hoặc kênh giả mạo ghép đôi' },
+          { re: /giữ bí mật|không được kể|không báo người thân|chuyển tiền vào tài khoản an toàn|tài khoản tạm giữ/i, pts: 45, label: 'Yêu cầu giữ bí mật hoặc chuyển tiền vào "tài khoản an toàn"' }
+        ]
+      },
+      {
+        id: 'ai',
+        title: '2. Lừa đảo bằng AI, Deepfake, DeepVoice',
+        color: 'bg-orange-50 border-orange-200 text-orange-900',
+        desc: 'Giả mạo hình ảnh, video call hoặc giọng nói của người thân, bạn bè, lãnh đạo để vay tiền khẩn cấp hoặc gọi điện thu thập mẫu giọng nói.',
+        patterns: [
+          { re: /gọi video|video call|đang cấp cứu|tai nạn gấp|mượn gấp|vay gấp|chuyển khoản gấp|kẹt tiền gấp|chuyển ngay giúp/i, pts: 28, label: 'Tạo tình huống khẩn cấp yêu cầu chuyển tiền nhanh' },
+          { re: /số tài khoản lạ|nhờ chuyển hộ|đổi số tài khoản|tài khoản người quen|app bị lỗi không chuyển được/i, pts: 22, label: 'Yêu cầu chuyển tiền qua tài khoản không quen thuộc' },
+          { re: /deepfake|giả giọng|thu thập giọng nói/i, pts: 15, label: 'Liên quan đến thủ đoạn giả giọng nói hoặc Deepfake' }
+        ]
+      },
+      {
+        id: 'invest',
+        title: '3. Đầu tư tài chính, tuyển dụng & gom đơn hoàn tiền',
+        color: 'bg-amber-50 border-amber-200 text-amber-900',
+        desc: 'Lời mời "việc nhẹ lương cao", cộng tác viên làm nhiệm vụ, sàn đầu tư cam kết lãi cao, hoặc mô hình mua chung/gom đơn hoàn tiền giới thiệu nhận thưởng.',
+        patterns: [
+          { re: /việc nhẹ lương cao|kiếm tiền tại nhà|làm nhiệm vụ|tăng đơn|chốt đơn ảo|cộng tác viên online|xem video kiếm tiền|thả tim kiếm tiền/i, pts: 40, label: 'Lời mời "việc nhẹ lương cao" / cộng tác viên làm nhiệm vụ online' },
+          { re: /cam kết lợi nhuận|bao lời|lãi suất cao|lãi mỗi ngày|nhân đôi tài khoản|x2 tài khoản|sàn quốc tế|tiền số|ngoại hối|forex|bao thắng/i, pts: 38, label: 'Cam kết lợi nhuận cao bất thường trong đầu tư tài chính / tiền số' },
+          { re: /nạp thêm phí|phí giải ngân|phí rút tiền|nâng cấp vip|mở khóa tài khoản|đóng thuế trước khi rút|20%|30%/i, pts: 45, label: 'Ép nạp thêm phí/thuế để rút tiền (kịch bản chiếm đoạt vốn)' },
+          { re: /lucky\s*shop|lắc\s*ky\s*shop|mua chung may mắn|gom đơn kiếm tiền|nhận lì xì.*người|mời người nhận tiền|hoàn tiền 1[-–]3%/i, pts: 40, label: 'Mô hình mua chung / gom đơn hoàn tiền / giới thiệu nhận thưởng (cần cảnh giác cao rủi ro mất tiền)' }
+        ]
+      },
+      {
+        id: 'shop',
+        title: '4. Lừa đảo mua bán trực tuyến & tặng quà giả',
+        color: 'bg-sky-50 border-sky-200 text-sky-900',
+        desc: 'Chiêu tặng quà miễn phí (xe đạp, điện thoại...) bắt chuyển tiền ship trước và gửi CCCD, biên lai giả, hoặc giả danh shipper thu tiền.',
+        patterns: [
+          { re: /tặng.*miễn phí|không mất tiền.*nhận|nhận xe đạp|nhận quà miễn phí|chuyển tiền ship|trả tiền ship trước|chỉ cần.*ship/i, pts: 45, label: 'Mồi nhử tặng quà miễn phí nhưng yêu cầu chuyển trước tiền ship' },
+          { re: /biên lai giả|bill giả|chuyển nhầm tiền|đặt cọc trước|cọc giữ hàng|giá rẻ bất ngờ|xả kho thanh lý/i, pts: 24, label: 'Có yếu tố đặt cọc trước, thanh lý giá rẻ bất thường hoặc biên lai chuyển khoản' },
+          { re: /shipper|giao hàng|đơn hàng đang treo|bấm hủy gói thành viên|trừ tiền tự động hàng tháng/i, pts: 30, label: 'Kịch bản giả danh shipper hoặc dọa trừ tiền gói thành viên' }
+        ]
+      },
+      {
+        id: 'malware',
+        title: '5. Đánh cắp dữ liệu & chiếm quyền thiết bị',
+        color: 'bg-purple-50 border-purple-200 text-purple-900',
+        desc: 'Phát tán link giả mạo, mã QR độc hại, file .apk / app chứa mã độc, xin ảnh CCCD hai mặt hoặc phần mềm điều khiển điện thoại từ xa.',
+        patterns: [
+          { re: /\.apk\b|tải app ngoài|cài ứng dụng ngoài|chia sẻ màn hình|điều khiển từ xa|teamviewer|anydesk/i, pts: 45, label: 'Yêu cầu cài file .apk / app lạ ngoài kho ứng dụng hoặc chia sẻ màn hình' },
+          { re: /\botp\b|mã xác thực|mã xác nhận|mật khẩu|mã pin|số thẻ|cvv|chụp cccd|ảnh căn cước|\bcccd\b/i, pts: 42, label: 'Yêu cầu cung cấp mã OTP, mật khẩu, thông tin thẻ hoặc CCCD' },
+          { re: /quét mã qr|trúng thưởng|bình chọn cuộc thi|click ngay|bấm vào link|nhấn vào đường dẫn/i, pts: 28, label: 'Dụ dỗ quét mã QR, trúng thưởng hoặc bấm vào đường link gấp' },
+          { re: /zalo|telegram|nhóm kín|kết bạn riêng|nhắn riêng qua/i, pts: 14, label: 'Chuyển hướng liên lạc sang Zalo/Telegram nhóm kín' }
+        ]
+      }
+    ];
+
+    const URGENCY_PATTERNS = [
+      { re: /khẩn cấp|ngay lập tức|trong vòng \d+ phút|trong hôm nay|nếu không sẽ|quá hạn sẽ|tự động khóa/i, pts: 18, label: 'Tạo cảm giác gấp gáp để nạn nhân không kịp kiểm tra' }
+    ];
+
+    const COMMUNITY_BLACKLIST = {
+      '0343571460': 'Cảnh báo cộng đồng: Có phản ánh nghe cuộc gọi từ số này và bị mất tiền (ghi nhận ngày 22/12/2026).'
+    };
+
+    const SAMPLES = {
+      gift: 'Chúc mừng bạn trúng thưởng nhận xe đạp trị giá 1 triệu đồng miễn phí! Vui lòng nhắn địa chỉ, SĐT, CCCD và chuyển tiền ship trước 60k để shop gửi quà ngay trong hôm nay.',
+      police: 'Cảnh báo từ Bộ phận hỗ trợ thu hồi vốn: Anh/chị vừa bị lừa đảo chuyển tiền? Nhắn ngay Zalo để chúng tôi phối hợp Công an lấy lại tiền bị lừa nhanh trong 24h. Không được kể với ai để giữ bí mật điều tra.',
+      lucky: 'Rủ rê gom đơn kiếm tiền online trên app Lucky Shop, mua chung may mắn hoàn tiền 1-3%, mời người nhận lì xì 260k mỗi người!',
+      link: 'Thông báo xác minh công dân số khẩn cấp: Tài khoản của bạn sẽ bị khóa trong hôm nay nếu không tải ứng dụng dịch vụ công qua link https://bit.ly/dichvucong-apk-xacminh (file .apk) và đọc mã OTP.',
+      safe: 'Chiều nay anh/chị nhớ mang giúp em bộ chứng từ hợp đồng qua văn phòng nhé. Khi nào gần tới thì gọi em theo số điện thoại cũ để em xuống đón.'
+    };
+
+    const ACTION_STEPS = {
+      prevent: [
+        'Tuyệt đối KHÔNG bấm đường link lạ, KHÔNG quét mã QR và KHÔNG cài file .apk ngoài kho ứng dụng.',
+        'KHÔNG gửi ảnh CCCD, mã OTP, mật khẩu, số thẻ hay chuyển tiền ship trước cho shop lạ.',
+        'Ngắt liên lạc và xác minh ngược bằng kênh độc lập (gọi số cũ của người thân, tổng đài chính thức ngân hàng).',
+        'Chặn ngay tài khoản/số điện thoại đáng ngờ và nhắc nhở người thân cùng đề phòng.'
+      ],
+      incident: [
+        'Nếu đã lỡ cài app lạ: ngắt ngay kết nối mạng (tắt Wi-Fi/4G) để chặn điều khiển điện thoại từ xa.',
+        'Gọi ngay tổng đài chính thức của ngân hàng để khóa tài khoản, khóa thẻ và tạm dừng giao dịch.',
+        'KHÔNG tin bất kỳ dịch vụ "lấy lại tiền bị lừa" nào trên Facebook, Zalo hay Telegram.',
+        'Lưu lại ảnh chụp tin nhắn, biên lai chuyển khoản, số tài khoản nhận tiền và trình báo Công an nơi gần nhất.'
+      ]
+    };
+
+    const QUIZ_QUESTIONS = [
+      {
+        q: 'Một shop trên Facebook nhắn bạn được tặng xe đạp 1 triệu miễn phí, chỉ cần chuyển trước 50k tiền ship và gửi ảnh CCCD. Bạn làm gì?',
+        options: [
+          { text: 'Chuyển thử 50k xem sao, có mất bao nhiêu đâu.', ok: false },
+          { text: 'Chặn thẳng tay, không chuyển tiền và không gửi CCCD.', ok: true },
+          { text: 'Gửi CCCD trước nhưng chưa chuyển tiền.', ok: false }
+        ],
+        explain: 'Chính xác! Tặng quà giá trị cao nhưng đòi chuyển tiền ship trước và xin CCCD là bẫy lừa tiền kèm đánh cắp giấy tờ tùy thân.'
+      },
+      {
+        q: 'Bạn thấy fanpage có dấu tích xanh, ảnh đại diện mặc quân phục Công an nhận "hỗ trợ lấy lại tiền bị lừa online". Bạn có tin không?',
+        options: [
+          { text: 'Không tin, vì Công an không thu hồi tiền hộ qua mạng xã hội.', ok: true },
+          { text: 'Tin ngay vì thấy có tích xanh và ảnh Công an.', ok: false },
+          { text: 'Nhắn thử sang Zalo họ gửi xem có lấy lại được không.', ok: false }
+        ],
+        explain: 'Đúng rồi! Kẻ xấu có thể dùng hình ảnh quân phục và cả tài khoản tích xanh giả để lừa nạn nhân lần thứ 2.'
+      },
+      {
+        q: 'Người lạ gọi bảo bạn liên quan vụ án, yêu cầu cài file .apk để "xác minh công dân số" và đọc mã OTP. Bạn xử lý thế nào?',
+        options: [
+          { text: 'Làm theo nhanh kẻo bị khóa tài khoản.', ok: false },
+          { text: 'Cúp máy ngay, không cài file .apk và không đọc mã OTP.', ok: true },
+          { text: 'Hỏi thêm họ tên rồi mới gửi mã OTP.', ok: false }
+        ],
+        explain: 'Tuyệt vời! File .apk ngoài kho ứng dụng có thể chứa mã độc chiếm quyền điện thoại và lấy sạch tiền trong tài khoản ngân hàng.'
+      },
+      {
+        q: 'Một người quen bất ngờ gọi video call chập chờn xin vay tiền gấp và gửi một số tài khoản tên người lạ. Bạn nên làm gì?',
+        options: [
+          { text: 'Chuyển ngay cho kịp việc của họ.', ok: false },
+          { text: 'Ngắt máy rồi gọi lại bằng số điện thoại thường để kiểm chứng.', ok: true },
+          { text: 'Nhắn hỏi trên chính tài khoản đó xem có thật không.', ok: false }
+        ],
+        explain: 'Chuẩn xác! Kẻ xấu dùng AI Deepfake giả khuôn mặt/giọng nói rất giống, luôn phải gọi xác minh ngược qua số điện thoại cũ.'
+      },
+      {
+        q: 'Một nhóm Zalo rủ "làm nhiệm vụ thả tim/gom đơn kiếm tiền", cho rút 50k lần đầu rồi ép nạp thêm 20% phí để rút số tiền lớn. Đây là gì?',
+        options: [
+          { text: 'Cơ hội việc làm tại nhà uy tín.', ok: false },
+          { text: 'Thủ tục thuế bình thường của sàn thương mại.', ok: false },
+          { text: 'Bẫy lừa đảo điển hình — dừng nạp tiền ngay lập tức.', ok: true }
+        ],
+        explain: 'Chính xác! Kịch bản cho rút nhỏ ban đầu để tạo niềm tin rồi ép đóng thêm phí 20–30% là bẫy chiếm đoạt vốn rất phổ biến.'
+      },
+      {
+        q: 'Nếu chỉ có duy nhất một số điện thoại lạ gọi đến mà chưa có nội dung, kết quả kiểm tra an toàn nhất là gì?',
+        options: [
+          { text: 'Chưa thể kết luận an toàn — cần tra cứu thêm trên Chống Lừa Đảo / nTrust / Google.', ok: true },
+          { text: 'Nếu chưa thấy trên Google thì chắc chắn 100% là số sạch.', ok: false },
+          { text: 'Cứ nghe máy làm theo hướng dẫn rồi tính tiếp.', ok: false }
+        ],
+        explain: 'Rất tỉnh táo! Kẻ xấu đổi SIM rác liên tục nên chưa thấy báo cáo công khai không có nghĩa là số đó an toàn.'
+      }
+    ];
+
+    const STORAGE_KEY = 'chong_dao_lua_history_v2';
+    let lastAnalysis = null;
+    let toastTimer = null;
+    let quizIndex = 0;
+    let quizScore = 0;
+    let quizAnswered = false;
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('opacity-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('opacity-0'), 2400);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function extractUrls(text) {
+      const re = /(https?:\/\/[^\s"'<>]+|www\.[^\s"'<>]+|[a-zA-Z0-9-]+\.(?:com|vn|net|org|xyz|top|vip|club|info|site|online|shop|click|apk|gov\.vn)(?:\/[^\s"'<>]*)?)/gi;
+      const matches = text.match(re) || [];
+      return [...new Set(matches.map(m => m.replace(/[.,);:]+$/, '')))];
+    }
+
+    function analyzeUrl(url) {
+      const lower = url.toLowerCase();
+      const flags = [];
+      let pts = 0;
+
+      if (/^(https?:\/\/)?(bit\.ly|tinyurl\.com|t\.co|cutt\.ly|is\.gd|rb\.gy|shorturl\.at)\b/i.test(lower)) {
+        pts += 22;
+        flags.push('Link rút gọn ẩn địa chỉ thật');
+      }
+      if (/\.apk\b/i.test(lower)) {
+        pts += 45;
+        flags.push('Chứa tệp cài đặt .apk rủi ro cao');
+      }
+      if (/\.(xyz|top|vip|club|click|site|online|shop|icu|buzz|work)\b/i.test(lower)) {
+        pts += 20;
+        flags.push('Đuôi tên miền thường bị lợi dụng giả mạo');
+      }
+      if (/(gov|cong-an|congan|dichvucong|vneid|bocongan|nganhang|vietcombank|vietinbank|bidv|agribank|techcombank|mbbank)/i.test(lower) && !/\.gov\.vn\b/i.test(lower) && !/(vietcombank\.com\.vn|vietinbank\.vn|bidv\.com\.vn|agribank\.com\.vn|techcombank\.com|mbbank\.com\.vn)/i.test(lower)) {
+        pts += 40;
+        flags.push('Tên miền nhái cơ quan nhà nước / ngân hàng nhưng không phải tên miền chính thống');
+      }
+      if (/^http:\/\//i.test(lower)) {
+        pts += 10;
+        flags.push('Dùng giao thức http:// không mã hóa bảo mật');
+      }
+      return { url, pts, flags };
+    }
+
+    function analyzeText(raw) {
+      const text = raw.trim();
+      let score = 0;
+      const signals = [];
+      const matchedGroups = new Set();
+
+      const normalizedCompact = text.replace(/[\s.\-()]/g, '').replace(/^[oO](?=\d{8,11}$)/, '0');
+      const isOnlyPhone = /^(0[1-9]\d{8,9}|\+84\d{9,10})$/.test(normalizedCompact);
+      const isOnlyBankAcc = /^\d{6,19}$/.test(normalizedCompact) && !isOnlyPhone;
+      const isTypoO = /^[oO]\d{8,11}$/.test(text.replace(/[\s.\-()]/g, ''));
+
+      if (isOnlyPhone || isOnlyBankAcc) {
+        const typeLabel = isOnlyPhone ? 'số điện thoại' : 'số tài khoản';
+        const displayNum = isOnlyPhone ? normalizedCompact : text.trim();
+
+        if (COMMUNITY_BLACKLIST[displayNum]) {
+          signals.push({ label: COMMUNITY_BLACKLIST[displayNum], group: 'Danh sách cảnh báo cộng đồng', severity: 'high' });
+          signals.push({ label: 'Khuyến cáo: Không nghe máy, không gọi lại, chặn ngay số này.', group: 'Hành động khẩn cấp', severity: 'high' });
+          return {
+            text,
+            score: 90,
+            level: 'red',
+            badge: 'ĐỎ - SỐ BỊ CẢNH BÁO',
+            title: `Cảnh báo: ${typeLabel} ${displayNum} có phản ánh rủi ro!`,
+            subtitle: 'Cộng đồng đã ghi nhận trường hợp nghe cuộc gọi hoặc giao dịch với số này gây mất tiền. Hãy chặn ngay và cảnh báo người thân.',
+            signals,
+            urls: [
+              { url: `https://www.google.com/search?q=${encodeURIComponent('"' + displayNum + '" lừa đảo')}`, pts: 0, flags: [`Tra cứu thêm "${displayNum}" trên Google`], isLookup: true },
+              { url: 'https://chongluadao.vn/analyze', pts: 0, flags: [`Kiểm tra / báo cáo "${displayNum}" trên Chống Lừa Đảo`], isLookup: true }
+            ],
+            groups: ['Danh sách cảnh báo cộng đồng'],
+            timestamp: new Date().toLocaleString('vi-VN')
+          };
+        }
+
+        signals.push({
+          label: `Không kết luận an toàn chỉ từ ${typeLabel} (${displayNum}) vì công cụ không có danh sách đen trực tuyến.`,
+          group: 'Giới hạn dữ liệu tra cứu',
+          severity: 'med'
+        });
+        if (isTypoO) {
+          signals.push({
+            label: `Đã tự nhận diện chữ "O" đứng đầu thành số "0" (${displayNum}).`,
+            group: 'Định dạng nhập',
+            severity: 'med'
+          });
+        }
+        return {
+          text,
+          score: 50,
+          level: 'yellow',
+          badge: 'VÀNG - CHƯA ĐỦ DỮ LIỆU',
+          title: `Cần tra cứu thêm ${typeLabel} này`,
+          subtitle: `Số ${displayNum} cần kiểm tra trực tiếp trên Google, Chống Lừa Đảo hoặc ứng dụng nTrust trước khi nghe máy hoặc chuyển tiền.`,
+          signals,
+          urls: [
+            { url: `https://www.google.com/search?q=${encodeURIComponent('"' + displayNum + '" lừa đảo')}`, pts: 0, flags: [`Tra cứu tố cáo "${displayNum}" trên Google`], isLookup: true },
+            { url: 'https://chongluadao.vn/analyze', pts: 0, flags: [`Kiểm tra "${displayNum}" trên Chống Lừa Đảo`], isLookup: true }
+          ],
+          groups: ['Tra cứu số điện thoại / số tài khoản'],
+          timestamp: new Date().toLocaleString('vi-VN')
+        };
+      }
+
+      SCAM_GROUPS.forEach(group => {
+        group.patterns.forEach(p => {
+          if (p.re.test(text)) {
+            score += p.pts;
+            matchedGroups.add(group.title);
+            signals.push({ label: p.label, group: group.title, severity: p.pts >= 35 ? 'high' : 'med' });
+          }
+        });
+      });
+
+      URGENCY_PATTERNS.forEach(p => {
+        if (p.re.test(text)) {
+          score += p.pts;
+          signals.push({ label: p.label, group: 'Áp lực tâm lý', severity: 'med' });
+        }
+      });
+
+      Object.keys(COMMUNITY_BLACKLIST).forEach(num => {
+        const cleanText = text.replace(/[\s.\-()]/g, '').replace(/[oO](?=\d{8,10}\b)/g, '0');
+        if (cleanText.includes(num)) {
+          score += 85;
+          signals.push({ label: `${num}: ${COMMUNITY_BLACKLIST[num]}`, group: 'Danh sách cảnh báo cộng đồng', severity: 'high' });
+        }
+      });
+
+      const urls = extractUrls(text).map(analyzeUrl);
+      urls.forEach(u => {
+        if (u.pts > 0) {
+          score += u.pts;
+          u.flags.forEach(f => {
+            signals.push({ label: `${f}: ${u.url}`, group: 'Kiểm tra đường link', severity: u.pts >= 35 ? 'high' : 'med' });
+          });
+        }
+      });
+
+      const finalScore = Math.min(100, score);
+      let level = 'green';
+      let badge = 'XANH - THẤP';
+      let title = 'Chưa thấy dấu hiệu lừa đảo rõ rệt';
+      let subtitle = 'Nội dung chưa khớp với các mẫu thủ đoạn phổ biến, nhưng vẫn nên cảnh giác nếu có yêu cầu tiền bạc hoặc giấy tờ cá nhân.';
+
+      if (finalScore >= 60) {
+        level = 'red';
+        badge = 'ĐỎ - NGUY CƠ RẤT CAO';
+        title = 'Cảnh báo: Có nhiều dấu hiệu lừa đảo!';
+        subtitle = 'Tuyệt đối không làm theo yêu cầu, không bấm link, không gửi CCCD, không đọc OTP và không chuyển tiền.';
+      } else if (finalScore >= 25) {
+        level = 'yellow';
+        badge = 'VÀNG - CẦN XÁC MINH';
+        title = 'Thận trọng: Có yếu tố đáng ngờ';
+        subtitle = 'Hãy kiểm chứng lại qua kênh độc lập trước khi tương tác, tải ứng dụng hoặc thực hiện giao dịch.';
+      }
+
+      return {
+        text,
+        score: finalScore,
+        level,
+        badge,
+        title,
+        subtitle,
+        signals,
+        urls,
+        groups: [...matchedGroups],
+        timestamp: new Date().toLocaleString('vi-VN')
+      };
+    }
+
+    function renderResult(res) {
+      lastAnalysis = res;
+      const container = document.getElementById('result-container');
+      const card = document.getElementById('result-card');
+      const iconWrap = document.getElementById('result-icon-wrap');
+      const icon = document.getElementById('result-icon');
+      const badge = document.getElementById('result-badge');
+      const meter = document.getElementById('result-meter');
+
+      container.classList.remove('hidden');
+      card.className = 'rounded-2xl p-5 sm:p-6 border-2 shadow-sm';
+
+      if (res.level === 'red') {
+        card.classList.add('bg-red-50', 'border-red-400', 'text-red-950');
+        iconWrap.className = 'w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 bg-red-600 text-white';
+        icon.setAttribute('data-lucide', 'shield-x');
+        badge.className = 'text-xs font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-red-600 text-white';
+        meter.className = 'h-full rounded-full transition-all duration-500 bg-red-600';
+      } else if (res.level === 'yellow') {
+        card.classList.add('bg-amber-50', 'border-amber-400', 'text-amber-950');
+        iconWrap.className = 'w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 bg-amber-500 text-white';
+        icon.setAttribute('data-lucide', 'shield-alert');
+        badge.className = 'text-xs font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-amber-500 text-white';
+        meter.className = 'h-full rounded-full transition-all duration-500 bg-amber-500';
+      } else {
+        card.classList.add('bg-emerald-50', 'border-emerald-400', 'text-emerald-950');
+        iconWrap.className = 'w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 bg-emerald-600 text-white';
+        icon.setAttribute('data-lucide', 'shield-check');
+        badge.className = 'text-xs font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-emerald-600 text-white';
+        meter.className = 'h-full rounded-full transition-all duration-500 bg-emerald-600';
+      }
+
+      badge.textContent = res.badge;
+      document.getElementById('result-score-label').textContent = `Điểm rủi ro: ${res.score}/100`;
+      document.getElementById('result-title').textContent = res.title;
+      document.getElementById('result-subtitle').textContent = res.subtitle;
+      meter.style.width = `${Math.max(8, res.score)}%`;
+
+      const sigList = document.getElementById('signals-list');
+      if (res.signals.length === 0) {
+        sigList.innerHTML = `<li class="flex items-start gap-2 text-emerald-800"><i data-lucide="check" class="w-4 h-4 mt-0.5 shrink-0"></i><span>Không phát hiện từ khóa hay đường link rủi ro cao. Nếu vẫn nghi ngờ, hãy gọi xác minh trực tiếp.</span></li>`;
+      } else {
+        sigList.innerHTML = res.signals.map(s => {
+          const color = s.severity === 'high' ? 'text-red-600' : 'text-amber-600';
+          return `<li class="flex items-start gap-2.5">
+            <i data-lucide="alert-circle" class="w-4 h-4 mt-0.5 shrink-0 ${color}"></i>
+            <div>
+              <div class="font-medium text-slate-800">${escapeHtml(s.label)}</div>
+              <div class="text-xs text-slate-500">${escapeHtml(s.group)}</div>
+            </div>
+          </li>`;
+        }).join('');
+      }
+
+      renderActions(document.getElementById('action-mode').value);
+
+      const urlsBox = document.getElementById('urls-box');
+      const urlsList = document.getElementById('urls-list');
+      if (res.urls.length > 0) {
+        urlsBox.classList.remove('hidden');
+        urlsList.innerHTML = res.urls.map(u => {
+          if (u.isLookup) {
+            return `<a href="${escapeHtml(u.url)}" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between gap-2 p-2.5 rounded-xl border border-amber-300 bg-amber-50 hover:bg-amber-100 text-xs sm:text-sm text-amber-950 font-semibold transition">
+              <span>${escapeHtml(u.flags[0])}</span>
+              <i data-lucide="external-link" class="w-4 h-4 shrink-0 text-amber-700"></i>
+            </a>`;
+          }
+          const isBad = u.pts > 0;
+          return `<div class="p-2.5 rounded-xl border ${isBad ? 'bg-red-50 border-red-200' : 'bg-slate-50 border-slate-200'} text-xs sm:text-sm break-all">
+            <div class="font-mono font-semibold ${isBad ? 'text-red-800' : 'text-slate-700'}">${escapeHtml(u.url)}</div>
+            <div class="text-xs mt-1 ${isBad ? 'text-red-700' : 'text-slate-500'}">${isBad ? escapeHtml(u.flags.join(' · ')) : 'Chưa thấy dấu hiệu giả mạo rõ ràng, vẫn nên kiểm tra trên tinnhiemmang.vn trước khi mở.'}</div>
+          </div>`;
+        }).join('');
+      } else {
+        urlsBox.classList.add('hidden');
+      }
+
+      lucide.createIcons();
+    }
+
+    function renderActions(mode) {
+      const list = document.getElementById('actions-list');
+      const items = ACTION_STEPS[mode] || ACTION_STEPS.prevent;
+      list.innerHTML = items.map((text, idx) => `
+        <li class="flex items-start gap-2.5">
+          <input type="checkbox" id="act-${idx}" class="mt-1 h-4 w-4 rounded border-slate-300 text-slate-900 focus:ring-slate-900 shrink-0 cursor-pointer">
+          <label for="act-${idx}" class="text-slate-700 leading-snug cursor-pointer">${escapeHtml(text)}</label>
+        </li>
+      `).join('');
+    }
+
+    function renderQuiz() {
+      const body = document.getElementById('quiz-body');
+      const prog = document.getElementById('quiz-progress');
+
+      if (quizIndex >= QUIZ_QUESTIONS.length) {
+        prog.textContent = 'Hoàn thành';
+        const pct = Math.round((quizScore / QUIZ_QUESTIONS.length) * 100);
+        const msg = quizScore === QUIZ_QUESTIONS.length
+          ? 'Xuất sắc! Bạn có phản xạ phòng chống lừa đảo cực kỳ tỉnh táo.'
+          : quizScore >= 4
+            ? 'Rất tốt! Xem lại câu chưa đúng để nâng cao cảnh giác hơn nữa.'
+            : 'Hãy ôn lại mục Cẩm nang để tránh sập bẫy của bọn đào lửa nhé.';
+        body.innerHTML = `
+          <div class="text-center py-6 space-y-4">
+            <div class="w-16 h-16 mx-auto rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center">
+              <i data-lucide="award" class="w-9 h-9"></i>
+            </div>
+            <div>
+              <div class="text-2xl font-extrabold text-slate-900">${quizScore} / ${QUIZ_QUESTIONS.length} câu đúng (${pct}%)</div>
+              <p class="text-sm text-slate-600 mt-1 max-w-md mx-auto">${escapeHtml(msg)}</p>
+            </div>
+            <button type="button" id="btn-quiz-restart" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-slate-900 text-white text-sm font-bold hover:bg-slate-800 transition">
+              <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+              Làm lại từ đầu
+            </button>
+          </div>
+        `;
+        document.getElementById('btn-quiz-restart').addEventListener('click', () => {
+          quizIndex = 0;
+          quizScore = 0;
+          quizAnswered = false;
+          renderQuiz();
+        });
+        lucide.createIcons();
+        return;
+      }
+
+      const item = QUIZ_QUESTIONS[quizIndex];
+      prog.textContent = `Câu ${quizIndex + 1} / ${QUIZ_QUESTIONS.length}`;
+      body.innerHTML = `
+        <div class="space-y-4">
+          <p class="text-sm sm:text-base font-bold text-slate-900 leading-relaxed">${escapeHtml(item.q)}</p>
+          <div class="space-y-2.5">
+            ${item.options.map((opt, idx) => `
+              <button type="button" data-qopt="${idx}" class="quiz-opt w-full text-left p-3.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-sm font-medium text-slate-800 transition">
+                ${escapeHtml(opt.text)}
+              </button>
+            `).join('')}
+          </div>
+          <div id="quiz-feedback" class="hidden p-4 rounded-xl text-sm"></div>
+          <div class="flex justify-end">
+            <button type="button" id="btn-quiz-next" class="hidden inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-slate-900 text-white text-sm font-bold hover:bg-slate-800 transition">
+              ${quizIndex === QUIZ_QUESTIONS.length - 1 ? 'Xem kết quả' : 'Câu tiếp theo'}
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+      `;
+
+      body.querySelectorAll('.quiz-opt').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (quizAnswered) return;
+          quizAnswered = true;
+          const idx = Number(btn.dataset.qopt);
+          const picked = item.options[idx];
+          if (picked.ok) quizScore += 1;
+
+          body.querySelectorAll('.quiz-opt').forEach((b, i) => {
+            b.disabled = true;
+            if (item.options[i].ok) {
+              b.className = 'quiz-opt w-full text-left p-3.5 rounded-xl border-2 border-emerald-500 bg-emerald-50 text-sm font-semibold text-emerald-950';
+            } else if (i === idx) {
+              b.className = 'quiz-opt w-full text-left p-3.5 rounded-xl border-2 border-red-400 bg-red-50 text-sm font-semibold text-red-950';
+            } else {
+              b.className = 'quiz-opt w-full text-left p-3.5 rounded-xl border border-slate-200 bg-slate-50 text-sm text-slate-400';
+            }
+          });
+
+          const fb = document.getElementById('quiz-feedback');
+          fb.className = picked.ok
+            ? 'p-4 rounded-xl text-sm bg-emerald-50 border border-emerald-200 text-emerald-900'
+            : 'p-4 rounded-xl text-sm bg-red-50 border border-red-200 text-red-900';
+          fb.textContent = (picked.ok ? 'Đúng rồi! ' : 'Chưa đúng! ') + item.explain;
+          fb.classList.remove('hidden');
+
+          document.getElementById('btn-quiz-next').classList.remove('hidden');
+        });
+      });
+
+      document.getElementById('btn-quiz-next').addEventListener('click', () => {
+        quizIndex += 1;
+        quizAnswered = false;
+        renderQuiz();
+      });
+
+      lucide.createIcons();
+    }
+
+    function renderGuide() {
+      const container = document.getElementById('guide-list');
+      container.innerHTML = SCAM_GROUPS.map(g => `
+        <div class="p-4 rounded-xl border ${g.color}">
+          <div class="font-bold text-sm sm:text-base">${escapeHtml(g.title)}</div>
+          <p class="text-xs sm:text-sm mt-1 leading-relaxed opacity-90">${escapeHtml(g.desc)}</p>
+        </div>
+      `).join('');
+    }
+
+    function loadHistory() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveHistory(entry) {
+      try {
+        const list = loadHistory();
+        list.unshift({
+          text: entry.text,
+          score: entry.score,
+          level: entry.level,
+          badge: entry.badge,
+          timestamp: entry.timestamp
+        });
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(list.slice(0, 15)));
+      } catch (e) {}
+      renderHistory();
+    }
+
+    function renderHistory() {
+      const list = loadHistory();
+      document.getElementById('history-count').textContent = list.length;
+      const el = document.getElementById('history-list');
+      if (list.length === 0) {
+        el.innerHTML = '<div class="text-center py-6 text-sm text-slate-500">Chưa có nội dung nào được kiểm tra trên thiết bị này.</div>';
+        return;
+      }
+      el.innerHTML = list.map((item, i) => {
+        const pill = item.level === 'red'
+          ? 'bg-red-100 text-red-700'
+          : item.level === 'yellow'
+            ? 'bg-amber-100 text-amber-800'
+            : 'bg-emerald-100 text-emerald-700';
+        return `<div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-white transition flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div class="min-w-0">
+            <div class="flex flex-wrap items-center gap-2 mb-1">
+              <span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${pill}">${escapeHtml(item.badge)} · ${item.score}/100</span>
+              <span class="text-xs text-slate-400">${escapeHtml(item.timestamp)}</span>
+            </div>
+            <p class="text-sm text-slate-700 truncate">${escapeHtml(item.text)}</p>
+          </div>
+          <button type="button" data-rerun="${i}" class="rerun-btn shrink-0 text-xs font-semibold px-3 py-1.5 rounded-lg bg-slate-900 text-white hover:bg-slate-800 transition">
+            Xem lại
+          </button>
+        </div>`;
+      }).join('');
+
+      el.querySelectorAll('.rerun-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const item = loadHistory()[Number(btn.dataset.rerun)];
+          if (!item) return;
+          document.getElementById('scam-input').value = item.text;
+          switchTab('scanner');
+          renderResult(analyzeText(item.text));
+        });
+      });
+    }
+
+    function switchTab(name) {
+      ['scanner', 'quiz', 'guide', 'portals'].forEach(t => {
+        document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== name);
+      });
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        const active = btn.dataset.tab === name;
+        btn.className = active
+          ? 'tab-btn flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-slate-900 text-white shadow-sm'
+          : 'tab-btn flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:bg-slate-100';
+      });
+      lucide.createIcons();
+    }
+
+    function runAnalyzeAndScroll(save = true) {
+      const input = document.getElementById('scam-input').value.trim();
+      if (!input) {
+        showToast('Bạn hãy dán tin nhắn hoặc đường link cần kiểm tra trước nhé.');
+        return;
+      }
+      const res = analyzeText(input);
+      renderResult(res);
+      if (save) saveHistory(res);
+      const rc = document.getElementById('result-container');
+      if (rc) rc.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text)
+          .then(() => showToast('Đã sao chép nội dung cảnh báo!'))
+          .catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Đã sao chép nội dung cảnh báo!');
+      } catch (e) {
+        showToast('Không thể tự sao chép, vui lòng copy thủ công.');
+      }
+      document.body.removeChild(ta);
+    }
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    document.getElementById('btn-analyze').addEventListener('click', () => runAnalyzeAndScroll(true));
+
+    document.getElementById('btn-clear').addEventListener('click', () => {
+      document.getElementById('scam-input').value = '';
+      document.getElementById('result-container').classList.add('hidden');
+      lastAnalysis = null;
+    });
+
+    document.getElementById('btn-paste').addEventListener('click', async () => {
+      try {
+        const text = await navigator.clipboard.readText();
+        if (text && text.trim()) {
+          document.getElementById('scam-input').value = text;
+          showToast('Đã dán & phân tích ngay!');
+          runAnalyzeAndScroll(true);
+        } else {
+          showToast('Bộ nhớ tạm đang trống.');
+        }
+      } catch (e) {
+        showToast('Vui lòng bấm giữ vào ô nhập rồi chọn Dán.');
+      }
+    });
+
+    document.getElementById('scam-input').addEventListener('paste', () => {
+      setTimeout(() => {
+        if (document.getElementById('scam-input').value.trim()) {
+          showToast('Đang tự động phân tích...');
+          runAnalyzeAndScroll(true);
+        }
+      }, 60);
+    });
+
+    document.querySelectorAll('.sample-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const text = SAMPLES[btn.dataset.sample] || '';
+        document.getElementById('scam-input').value = text;
+        runAnalyzeAndScroll(true);
+      });
+    });
+
+    document.getElementById('action-mode').addEventListener('change', (e) => renderActions(e.target.value));
+
+    document.getElementById('btn-copy-warning').addEventListener('click', () => {
+      if (!lastAnalysis) return;
+      const topReasons = lastAnalysis.signals.slice(0, 3).map(s => `- ${s.label}`).join('\n') || '- Chưa thấy dấu hiệu bất thường rõ rệt.';
+      const msg = `[CẢNH BÁO ĐÀO LỬA]\nMức độ: ${lastAnalysis.badge} (${lastAnalysis.score}/100)\nKết luận: ${lastAnalysis.title}\nDấu hiệu:\n${topReasons}\n\nNhớ 5 KHÔNG: Không bấm link lạ - Không đọc OTP - Không cài .apk - Không gửi CCCD - Không chuyển tiền trước.\nTra cứu thêm: chongluadao.vn | tinnhiemmang.vn`;
+      copyText(msg);
+    });
+
+    document.getElementById('btn-clear-history').addEventListener('click', () => {
+      try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+      renderHistory();
+      showToast('Đã xóa lịch sử kiểm tra.');
+    });
+
+    renderGuide();
+    renderQuiz();
+    renderHistory();
+    lucide.createIcons();
+  </script>
+</body>
+</html>
